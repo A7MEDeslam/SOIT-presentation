@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOITmed before and after</title>
+<meta name="claude:search" content="An animated web presentation comparing the current SOITmed medical equipment website with a proposed redesign. Viewers move through full-screen slides and drag before-and-after sliders over the hero, categories, product cards, mobile view, manufacturer logos and client logos. Includes an English and Arabic language switch. Also called a redesign pitch or before/after showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap">
+<script>document.documentElement.classList.add('js');try{const l=localStorage.getItem('soit-lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
+<style>
+:root{color-scheme:dark;--bg:#0E1219;--bg2:#141A24;--panel:#1A2130;--line:#2A3446;--ink:#EEF2F8;--soft:#AEBACB;--blue:#6EA2FF;--btn:#1F56D1;--amber:#F2A93B;--frame:#EEF2F7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+:lang(ar) body,html[lang=ar] body{font-family:'Noto Sans Arabic',Inter,sans-serif}
+h1,h2,h3{font-family:'Titillium Web',Inter,sans-serif;line-height:1.08;margin:0}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:'Noto Kufi Arabic','Titillium Web',sans-serif;line-height:1.35}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+html[lang=en] .ar,html[lang=ar] .en{display:none!important}
+
+/* chrome */
+.bar{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(3vw,16px);z-index:20;background:linear-gradient(var(--bg),rgba(14,18,25,0))}
+.bar img{height:40px;width:auto}
+.bar .right{display:flex;align-items:center;gap:14px}
+.count{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.lang{font:600 15px Inter,'Noto Sans Arabic',sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 18px;height:44px;cursor:pointer}
+.lang:hover{border-color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible+.handle{outline:3px solid var(--blue);outline-offset:3px}
+.dots{position:fixed;right:max(1.6vw,10px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:20}
+html[dir=rtl] .dots{right:auto;left:max(1.6vw,10px)}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .3s,transform .3s}
+.dots button.on{background:var(--blue);transform:scale(1.35)}
+.nav{position:fixed;right:max(3vw,16px);bottom:20px;display:flex;gap:10px;z-index:20}
+html[dir=rtl] .nav{right:auto;left:max(3vw,16px)}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+html[dir=rtl] .nav button{transform:scaleX(-1)}
+.nav button:hover{border-color:var(--blue)}
+@media(max-width:700px){.dots,.nav{display:none}}
+
+/* slides */
+.deck{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.slide{min-height:100%;scroll-snap-align:start;display:flex;align-items:center;padding:88px max(5vw,20px) 84px;position:relative;overflow:hidden}
+.slide:nth-child(even){background:var(--bg2)}
+.in-wrap{width:100%;max-width:1240px;margin:0 auto}
+.eyebrow{font-size:15px;font-weight:600;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
+.lede{font-size:clamp(16px,1.5vw,19px);color:var(--soft);max-width:62ch}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 110ms)}
+.js .slide.in .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.deck{scroll-behavior:auto}}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.cover h1{font-size:clamp(40px,6vw,76px);margin:6px 0 18px}
+.cover .lede{margin-bottom:28px}
+.hint{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.hint b{font-weight:600;color:var(--ink)}
+.cover-pic{border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cover-pic img{width:100%;animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02) translateX(-1%)}to{transform:scale(1.08) translateX(1%)}}
+@media(prefers-reduced-motion:reduce){.cover-pic img{animation:none}}
+@media(max-width:820px){.cover{grid-template-columns:minmax(0,1fr)}}
+
+/* agenda */
+.four{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:36px}
+@media(max-width:1100px){.four{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.item img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--frame)}
+.item div{padding:18px 20px 22px}
+.item h3{font-size:22px;margin-bottom:6px}
+.item p{font-size:15px;color:var(--soft)}
+
+/* problem board */
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:30px}
+@media(max-width:760px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{aspect-ratio:1;position:relative;border-radius:10px;transition:transform 1s cubic-bezier(.3,1.4,.5,1),background .8s ease;transition-delay:calc(var(--i) * 60ms);transform:rotate(var(--r)) scale(var(--s));display:flex;align-items:center;justify-content:center}
+.tile img{position:absolute;transition:opacity .7s ease;transition-delay:calc(var(--i) * 60ms + 200ms)}
+.tile .raw{width:var(--w);height:auto;max-height:100%;object-fit:contain}
+.tile .fix{inset:0;width:100%;height:100%;border-radius:10px;opacity:0}
+.board.fixed .tile{transform:none;background:var(--frame)}
+.board.fixed .tile .fix{opacity:1}
+.board.fixed .tile .raw{opacity:0}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
+.pill-btn{font:600 16px Inter,'Noto Sans Arabic',sans-serif;background:var(--btn);color:#fff;border:0;border-radius:12px;padding:0 22px;height:48px;cursor:pointer}
+.pill-btn:hover{background:#2a64e6}
+.state{font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.tile,.tile img{transition:none}}
+
+/* compare */
+.cmp-wrap{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:22px}
+@media(max-width:900px){.cmp-wrap{grid-template-columns:minmax(0,1fr)}}
+.cmp{position:relative;border-radius:14px;overflow:hidden;direction:ltr;box-shadow:0 24px 70px rgba(0,0,0,.45);--p:50%;user-select:none;touch-action:pan-y}
+.cmp img{width:100%;height:100%;object-fit:cover}
+.cmp .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.cmp .handle::after{content:'';position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.cmp .handle::before{content:'';position:absolute;top:50%;left:50%;width:18px;height:10px;margin:-5px 0 0 -9px;z-index:1;background:linear-gradient(90deg,#14213D 0 3px,transparent 3px 15px,#14213D 15px)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tagb,.taga{position:absolute;top:14px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;pointer-events:none}
+.tagb{left:14px;background:var(--amber);color:#14213D}
+.taga{right:14px;background:var(--btn);color:#fff}
+.notes{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.notes li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:16px;color:var(--soft)}
+.notes b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.drag{font-size:14px;color:var(--soft);margin-top:12px}
+.phone-cmp{max-width:330px;margin:0 auto;border-radius:38px;border:10px solid #2A3242;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.phone-cmp .cmp{border-radius:28px;box-shadow:none}
+
+/* sizes */
+.sizes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;align-items:end;margin-top:34px}
+@media(max-width:900px){.sizes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sz .box{background:var(--frame);border-radius:8px;width:100%;position:relative;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 110ms)}
+.js .sz .box{transform:scaleY(.05)}
+.js .slide.in .sz .box{transform:none}
+@media(prefers-reduced-motion:reduce){.js .sz .box{transform:none;transition:none}}
+.sz .box span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#1F56D1;font:700 15px Inter,sans-serif}
+.sz h3{font-size:17px;margin-top:12px}
+.sz p{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 22px}
+.cta:hover{background:#2a64e6}
+
+/* fixes */
+.fixes{margin-top:28px;display:grid;gap:10px}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.fx .was{color:var(--soft)}
+.fx .arrow{color:var(--blue);font-size:22px;text-align:center}
+html[dir=rtl] .fx .arrow{transform:scaleX(-1)}
+.fx .now{font-weight:600}
+@media(max-width:700px){.fx{grid-template-columns:minmax(0,1fr)}.fx .arrow{display:none}.fx .now{color:var(--blue)}}
+
+/* next */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--btn);border-radius:22px;padding:28px}
+.step .n{font:700 44px 'Titillium Web',sans-serif;line-height:1;margin-bottom:16px;color:#fff}
+.step h3{font-size:24px;margin-bottom:8px;color:#fff}
+.step p{color:#DCE6FA;font-size:16px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+<img src="img/logo.jpg" alt="SOITmed Medical Equipment" width="125" height="40">
+<div class="right"><span class="count" id="count">1 / 12</span><button class="lang" id="lang" type="button"><span class="en">عربي</span><span class="ar">English</span></button></div>
+</header>
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+<div class="nav"><button id="prev" type="button" aria-label="Previous slide">&#8592;</button><button id="next" type="button" aria-label="Next slide">&#8594;</button></div>
+
+<main class="deck" id="deck">
+
+<section class="slide" id="intro">
+<div class="in-wrap cover">
+<div>
+<p class="eyebrow rv"><span class="en">Website redesign proposal</span><span class="ar">اقتراح تطوير السايت</span></p>
+<h1 class="rv" style="--d:1"><span class="en">soitmed.com, before and after</span><span class="ar">سايت SOITmed<br>قبل وبعد</span></h1>
+<p class="lede rv" style="--d:2"><span class="en">A clear hero, real category cards and one consistent look for every product image.</span><span class="ar">هيرو واضح، وكروت أقسام حقيقية، وشكل واحد ثابت لكل صور المنتجات.</span></p>
+<p class="hint rv" style="--d:3"><span class="en">Scroll or press <b>→</b> to start</span><span class="ar">اعمل سكرول أو دوس <b>←</b> للبداية</span></p>
+</div>
+<div class="cover-pic rv" style="--d:2"><img src="img/hero-visual.jpg" alt="An X-ray system and a C-Arm on a light background" width="1920" height="1280"></div>
+</div>
+</section>
+
+<section class="slide" id="agenda">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">What changes</span><span class="ar">إيه اللي هيتغير</span></p>
+<h2 class="rv" style="--d:1"><span class="en">Five things we’ll improve</span><span class="ar">5 حاجات هنطورها</span></h2>
+<div class="four">
+<div class="item rv" style="--d:2"><img src="img/hero-visual.jpg" alt="" width="1920" height="1280"><div><h3><span class="en">Hero</span><span class="ar">الهيرو</span></h3><p><span class="en">One banner that says who SOITmed is, instead of two sliders.</span><span class="ar">بانر واحد بيقول SOITmed مين، بدل سلايدرين.</span></p></div></div>
+<div class="item rv" style="--d:3"><img src="img/n75.jpg" alt="" width="480" height="480"><div><h3><span class="en">Categories</span><span class="ar">الأقسام</span></h3><p><span class="en">Picture cards with clear names and product counts.</span><span class="ar">كروت بصور وأسماء واضحة وعدد الأجهزة.</span></p></div></div>
+<div class="item rv" style="--d:4"><img src="img/n69.jpg" alt="" width="480" height="480"><div><h3><span class="en">Product images</span><span class="ar">صور المنتجات</span></h3><p><span class="en">One fixed size and background for all 92 products.</span><span class="ar">مقاس وخلفية ثابتين لكل الـ 92 منتج.</span></p></div></div>
+<div class="item rv" style="--d:5"><img src="img/n10166.jpg" alt="" width="480" height="480"><div><h3><span class="en">Usability</span><span class="ar">تجربة الاستخدام</span></h3><p><span class="en">Numbers, names, paging and a lighter mobile card.</span><span class="ar">الأرقام، والأسماء، والصفحات، وكارت أخف على الموبايل.</span></p></div></div>
+<div class="item rv" style="--d:6"><img src="img/logos-tile.jpg" alt="" width="480" height="360"><div><h3><span class="en">Logos</span><span class="ar">اللوجوهات</span></h3><p><span class="en">Brands and clients in calm grey grids.</span><span class="ar">الشركات والعملاء في جريد رمادي هادي.</span></p></div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="problem">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">The problem in one picture</span><span class="ar">المشكلة في صورة واحدة</span></p>
+<h2 class="rv" style="--d:1"><span class="en">92 products, 92 different looks</span><span class="ar">92 منتج… و92 شكل مختلف</span></h2>
+<p class="lede rv" style="--d:2"><span class="en">Photos are uploaded at any size, from 161 to 3300 px wide, on white, grey or coloured backgrounds.</span><span class="ar">الصور بتترفع بأي مقاس، من 161 لـ 3300 بكسل عرض، وعلى خلفيات بيضا ورمادي وملونة.</span></p>
+<div class="board rv" style="--d:3" id="board"></div>
+<div class="prow rv" style="--d:4"><button class="pill-btn" id="fixBtn" type="button"><span class="en">Apply the image guide</span><span class="ar">طبّق دليل الصور</span></button><span class="state" id="state"><span class="en">Today’s photos, as uploaded</span><span class="ar">الصور الحالية زي ما اترفعت</span></span></div>
+</div>
+</section>
+
+<section class="slide" id="hero">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Home page hero</span><span class="ar">هيرو الصفحة الرئيسية</span></p>
+<h2 class="rv" style="--d:1"><span class="en">From two sliders to one clear message</span><span class="ar">من سلايدرين لرسالة واحدة واضحة</span></h2>
+<div class="cmp-wrap">
+<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/home-after.jpg" alt="Proposed home page hero" width="2000" height="1250"><img class="before" src="img/home-before.jpg" alt="Current home page hero" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed hero"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
+<ul class="notes">
+<li class="rv" style="--d:3"><b><span class="en">Who and what, at a glance</span><span class="ar">مين وبيعمل إيه، من أول نظرة</span></b><span class="en">A headline, two buttons and the key numbers.</span><span class="ar">عنوان، وزرارين، وأهم الأرقام.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">Text lives in code</span><span class="ar">الكلام كود</span></b><span class="en">Easy to edit and translate. Nothing is baked into images.</span><span class="ar">سهل يتعدل ويتترجم، ومفيش كلام جوه الصور.</span></li>
+<li class="rv" style="--d:5"><b><span class="en">Calmer first screen</span><span class="ar">أول شاشة أهدى</span></b><span class="en">No more logo strip and slider moving at the same time.</span><span class="ar">مفيش شريط لوجوهات وسلايدر بيتحركوا مع بعض.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="categories">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Products page</span><span class="ar">صفحة المنتجات</span></p>
+<h2 class="rv" style="--d:1"><span class="en">Categories that look like categories</span><span class="ar">أقسام شكلها أقسام فعلاً</span></h2>
+<div class="cmp-wrap">
+<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/catalog-after.jpg" alt="Proposed products page with category cards" width="2000" height="1250"><img class="before" src="img/catalog-before.jpg" alt="Current products page with text filters" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed products page"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
+<ul class="notes">
+<li class="rv" style="--d:3"><b><span class="en">8 picture cards</span><span class="ar">8 كروت بصور</span></b><span class="en">Each with a name and its number of devices.</span><span class="ar">كل كارت فيه اسم القسم وعدد الأجهزة.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">One X-Ray category</span><span class="ar">قسم أشعة واحد</span></b><span class="en">X-Ray, Mobile, Portable and Flat panel: 27 devices together.</span><span class="ar">X-Ray والمتنقل والمحمول والفلات بانل: 27 جهاز مع بعض.</span></li>
+<li class="rv" style="--d:5"><b><span class="en">Clean-up</span><span class="ar">تنظيف</span></b><span class="en">The empty CT Scanner filter goes; 8 hidden “Device” products get a home.</span><span class="ar">فلتر CT Scanner الفاضي يتشال، و8 أجهزة مخفية تحت DEVICE يبقى ليها قسم.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="cards">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Product cards</span><span class="ar">كروت المنتجات</span></p>
+<h2 class="rv" style="--d:1"><span class="en">Same frame, same background, model as the title</span><span class="ar">نفس الإطار، نفس الخلفية، والموديل هو العنوان</span></h2>
+<div class="cmp-wrap">
+<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/cards-after.jpg" alt="Proposed C-Arm product cards" width="2000" height="1250"><img class="before" src="img/cards-before.jpg" alt="Current C-Arm product cards" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed product cards"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
+<ul class="notes">
+<li class="rv" style="--d:3"><b><span class="en">No more white boxes</span><span class="ar">مفيش مربعات بيضا</span></b><span class="en">Every photo sits in the same light frame.</span><span class="ar">كل صورة في نفس الإطار الفاتح.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">Names you can tell apart</span><span class="ar">أسماء تفرق بينها</span></b><span class="en">TCA6R or Garion 5KW, not “C-Arm” nine times.</span><span class="ar">TCA6R أو Garion 5KW، مش C-Arm تسع مرات.</span></li>
+<li class="rv" style="--d:5"><b><span class="en">One main action</span><span class="ar">زرار أساسي واحد</span></b><span class="en">Request a quote. Demo and catalog move to the product page.</span><span class="ar">اطلب عرض سعر، والديمو والكاتالوج في صفحة المنتج.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="mobile">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Mobile</span><span class="ar">الموبايل</span></p>
+<h2 class="rv" style="--d:1"><span class="en">A lighter card, faster browsing</span><span class="ar">كارت أخف وتصفح أسرع</span></h2>
+<div class="cmp-wrap">
+<div class="rv" style="--d:2"><div class="phone-cmp"><div class="cmp" style="aspect-ratio:390/844"><img src="img/mobile-after.jpg" alt="Proposed mobile product card" width="780" height="1688"><img class="before" src="img/mobile-before.jpg" alt="Current mobile product card" width="780" height="1688"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed mobile view"></div></div></div>
+<ul class="notes">
+<li class="rv" style="--d:3"><b><span class="en">Shorter card</span><span class="ar">كارت أقصر</span></b><span class="en">One button instead of three.</span><span class="ar">زرار واحد بدل تلاتة.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">Swipeable categories</span><span class="ar">أقسام تتسحب</span></b><span class="en">Chips at the top to jump between categories.</span><span class="ar">أزرار فوق للتنقل بين الأقسام.</span></li>
+<li class="rv" style="--d:5"><b><span class="en">More per scroll</span><span class="ar">منتجات أكتر بسكرول أقل</span></b><span class="en">Visitors see more devices with less effort.</span><span class="ar">الزائر يشوف أجهزة أكتر بمجهود أقل.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="brands">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Manufacturer logos</span><span class="ar">لوجوهات الشركات المصنعة</span></p>
+<h2 class="rv" style="--d:1"><span class="en">From a moving strip to a calm brand wall</span><span class="ar">من شريط بيتحرك لحيطة لوجوهات هادية</span></h2>
+<div class="cmp-wrap">
+<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/brands-after.jpg" alt="Proposed brands section with 12 logo tiles" width="2000" height="1250"><img class="before" src="img/brands-before.jpg" alt="Current hero with a moving strip of logos in white boxes" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current logo strip and proposed brands section"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
+<ul class="notes">
+<li class="rv" style="--d:3"><b><span class="en">Out of the hero</span><span class="ar">برة الهيرو</span></b><span class="en">The hero keeps one message. Logos get their own still section.</span><span class="ar">الهيرو يفضل رسالة واحدة، واللوجوهات ليها سيكشن ثابت لوحدها.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">Wide tiles, all in grey</span><span class="ar">مستطيلات، وكلها رمادي</span></b><span class="en">24 logos look like one family. Colour comes back on hover.</span><span class="ar">الـ24 لوجو شكلهم عيلة واحدة، واللون يرجع لما تقف عليه.</span></li>
+<li class="rv" style="--d:5"><b><span class="en">Click to filter</span><span class="ar">دوس تفلتر</span></b><span class="en">Hover shows country and devices; a click opens the brand’s products.</span><span class="ar">الوقوف يظهر الدولة وعدد الأجهزة، والضغط يفتح منتجات الشركة.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="clients">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Client logos</span><span class="ar">لوجوهات العملاء</span></p>
+<h2 class="rv" style="--d:1"><span class="en">From a moving strip to 156 named institutions</span><span class="ar">من شريط بيتحرك لـ156 جهة بأساميها</span></h2>
+<div class="cmp-wrap">
+<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/clients-after.jpg" alt="Proposed clients section with numbers and 12 named clients" width="2000" height="1250"><img class="before" src="img/clients-before.jpg" alt="Current clients section with a moving strip of seals" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed clients section"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
+<ul class="notes">
+<li class="rv" style="--d:3"><b><span class="en">Numbers first</span><span class="ar">الأرقام الأول</span></b><span class="en">90 public, 35 private and 31 vet clients, then tabs for each group.</span><span class="ar">90 حكومي، و35 خاص، و31 بيطري، وبعدها تاب لكل مجموعة.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">Round seals, square tiles</span><span class="ar">أختام دايرية في مربعات</span></b><span class="en">Same grey style as the brands, but circles, so you can tell them apart. The name shows on hover.</span><span class="ar">نفس الستايل الرمادي بتاع الشركات، بس دواير عشان تفرق بينهم. والاسم يظهر لما تقف عليه.</span></li>
+<li class="rv" style="--d:5"><b><span class="en">The full list stays</span><span class="ar">اللستة الكاملة موجودة</span></b><span class="en">“View all clients” opens a searchable list of names.</span><span class="ar">زرار «كل العملاء» يفتح لستة أسامي فيها سيرش.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="sizes">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Image guide</span><span class="ar">دليل الصور</span></p>
+<h2 class="rv" style="--d:1"><span class="en">Seven fixed sizes for every image</span><span class="ar">7 مقاسات ثابتة لكل الصور</span></h2>
+<p class="lede rv" style="--d:2"><span class="en">The designer exports every image at one of these sizes. No text inside images, one background for products.</span><span class="ar">الديزاينر يطلع كل صورة على مقاس من دول. مفيش كلام جوه الصور، وخلفية واحدة للمنتجات.</span></p>
+<div class="sizes">
+<div class="sz" style="--d:1"><div class="box" style="aspect-ratio:12/5"><span>12:5</span></div><h3><span class="en">Hero, desktop</span><span class="ar">الهيرو، ديسكتوب</span></h3><p>1920 × 800</p></div>
+<div class="sz" style="--d:2"><div class="box" style="aspect-ratio:3/4"><span>3:4</span></div><h3><span class="en">Hero, mobile</span><span class="ar">الهيرو، موبايل</span></h3><p>750 × 1000</p></div>
+<div class="sz" style="--d:3"><div class="box" style="aspect-ratio:4/3"><span>4:3</span></div><h3><span class="en">Category</span><span class="ar">القسم</span></h3><p>800 × 600</p></div>
+<div class="sz" style="--d:4"><div class="box" style="aspect-ratio:1"><span>1:1</span></div><h3><span class="en">Product</span><span class="ar">المنتج</span></h3><p>1200 × 1200</p></div>
+<div class="sz" style="--d:5"><div class="box" style="aspect-ratio:1"><span>1:1</span></div><h3><span class="en">Product details</span><span class="ar">تفاصيل المنتج</span></h3><p>1200 × 1200</p></div>
+<div class="sz" style="--d:6"><div class="box" style="aspect-ratio:2/1"><span>2:1</span></div><h3><span class="en">Brand logo</span><span class="ar">لوجو الشركة</span></h3><p>400 × 200</p></div>
+<div class="sz" style="--d:7"><div class="box" style="aspect-ratio:1;border-radius:50%"><span>1:1</span></div><h3><span class="en">Client logo</span><span class="ar">لوجو العميل</span></h3><p>480 × 480</p></div>
+</div>
+<a class="cta rv" style="--d:8" href="https://claude.ai/artifact/GBHuEE1kPFUDQbVUEpQxoT" target="_blank" rel="noopener"><span class="en">Open the full image guide</span><span class="ar">افتح دليل الصور كامل</span></a>
+</div>
+</section>
+
+<section class="slide" id="fixes">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Usability</span><span class="ar">تجربة الاستخدام</span></p>
+<h2 class="rv" style="--d:1"><span class="en">Small fixes that build trust</span><span class="ar">تصليحات صغيرة بتبني الثقة</span></h2>
+<div class="fixes">
+<div class="fx rv" style="--d:2"><span class="was"><span class="en">Clients and conferences counters show 0</span><span class="ar">عداد العملاء والمؤتمرات واقف على صفر</span></span><span class="arrow">→</span><span class="now"><span class="en">Fix the counter or show the real numbers</span><span class="ar">نصلح العداد أو نحط الأرقام الحقيقية</span></span></div>
+<div class="fx rv" style="--d:3"><span class="was"><span class="en">92 products on one long page</span><span class="ar">92 منتج في صفحة واحدة طويلة</span></span><span class="arrow">→</span><span class="now"><span class="en">Pages or a “Show more” button</span><span class="ar">تقسيم صفحات أو زرار عرض المزيد</span></span></div>
+<div class="fx rv" style="--d:4"><span class="was"><span class="en">“C-Arm” is the name of 9 products</span><span class="ar">اسم C-Arm متكرر على 9 منتجات</span></span><span class="arrow">→</span><span class="now"><span class="en">The model becomes the title</span><span class="ar">الموديل يبقى العنوان</span></span></div>
+<div class="fx rv" style="--d:5"><span class="was"><span class="en">One product image doesn’t load</span><span class="ar">صورة منتج مش بتفتح</span></span><span class="arrow">→</span><span class="now"><span class="en">Review missing and broken images</span><span class="ar">مراجعة الصور الناقصة والبايظة</span></span></div>
+<div class="fx rv" style="--d:6"><span class="was"><span class="en">Typos such as “Physio Tthecar”</span><span class="ar">أخطاء كتابة زي Physio Tthecar</span></span><span class="arrow">→</span><span class="now"><span class="en">Proofread all product names</span><span class="ar">مراجعة كل أسماء المنتجات</span></span></div>
+<div class="fx rv" style="--d:7"><span class="was"><span class="en">Images uploaded at any size</span><span class="ar">الصور بتترفع بأي مقاس</span></span><span class="arrow">→</span><span class="now"><span class="en">Fixed-ratio crop when uploading</span><span class="ar">قص بنسبة ثابتة وقت الرفع</span></span></div>
+<div class="fx rv" style="--d:8"><span class="was"><span class="en">Countries typed differently: italy, CHINA</span><span class="ar">الدول مكتوبة بأشكال مختلفة: italy و CHINA</span></span><span class="arrow">→</span><span class="now"><span class="en">Pick the country from a fixed list</span><span class="ar">اختيار الدولة من لستة ثابتة</span></span></div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="next-steps">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Next steps</span><span class="ar">الخطوة الجاية</span></p>
+<h2 class="rv" style="--d:1"><span class="en">From proposal to launch in three steps</span><span class="ar">من الاقتراح للتنفيذ في 3 خطوات</span></h2>
+<div class="steps">
+<div class="step rv" style="--d:2"><p class="n">1</p><h3><span class="en">Approve the direction</span><span class="ar">اعتماد الاتجاه</span></h3><p><span class="en">Agree on the hero, category cards and product cards.</span><span class="ar">نتفق على الهيرو وكروت الأقسام وكروت المنتجات.</span></p></div>
+<div class="step rv" style="--d:3"><p class="n">2</p><h3><span class="en">Prepare the images</span><span class="ar">تجهيز الصور</span></h3><p><span class="en">The designer creates every image following the image guide.</span><span class="ar">الديزاينر يعمل كل الصور حسب دليل الصور.</span></p></div>
+<div class="step rv" style="--d:4"><p class="n">3</p><h3><span class="en">Build it</span><span class="ar">التنفيذ</span></h3><p><span class="en">Apply the design and add fixed-size uploads to the dashboard.</span><span class="ar">نطبق التصميم ونظبط رفع الصور بمقاس ثابت من الداشبورد.</span></p></div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+  const deck = document.getElementById('deck');
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = document.getElementById('dots');
+  const count = document.getElementById('count');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+
+  dots.innerHTML = slides.map((s, i) => `<button type="button" aria-label="Slide ${i + 1}"></button>`).join('');
+  const dotBtns = [...dots.children];
+  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  dotBtns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+
+  addEventListener('keydown', e => {
+    if (e.target.matches('input, textarea')) return;
+    const rtl = document.documentElement.dir === 'rtl';
+    const fwd = ['ArrowDown', 'PageDown', ' ', rtl ? 'ArrowLeft' : 'ArrowRight'];
+    const back = ['ArrowUp', 'PageUp', rtl ? 'ArrowRight' : 'ArrowLeft'];
+    if (fwd.includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (back.includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  });
+
+  /* problem board */
+  const ids = [75, 68, 69, 79, 10170, 10166, 10122, 10153, 81, 10150, 10129, 10158];
+  const jitter = [[-6, .82, 92], [4, 1.08, 64], [-3, .7, 100], [8, .95, 48], [-9, .76, 38], [2, 1.12, 80], [5, .86, 100], [-4, 1, 70], [7, .72, 34], [-2, 1.05, 100], [10, .9, 56], [-7, .8, 42]];
+  const board = document.getElementById('board');
+  board.innerHTML = ids.map((id, i) => {
+    const [r, s, w] = jitter[i];
+    return `<div class="tile" style="--i:${i};--r:${r}deg;--s:${s};--w:${w}%"><img class="raw" src="img/raw${id}.jpg" alt=""><img class="fix" src="img/n${id}.jpg" alt=""></div>`;
+  }).join('');
+  const fixBtn = document.getElementById('fixBtn');
+  const state = document.getElementById('state');
+  const setFixed = on => {
+    board.classList.toggle('fixed', on);
+    fixBtn.innerHTML = on ? '<span class="en">Show today’s photos</span><span class="ar">اعرض الصور الحالية</span>' : '<span class="en">Apply the image guide</span><span class="ar">طبّق دليل الصور</span>';
+    state.innerHTML = on ? '<span class="en">Same photos, one frame and one background</span><span class="ar">نفس الصور، بإطار واحد وخلفية واحدة</span>' : '<span class="en">Today’s photos, as uploaded</span><span class="ar">الصور الحالية زي ما اترفعت</span>';
+  };
+  fixBtn.addEventListener('click', () => setFixed(!board.classList.contains('fixed')));
+  let boardPlayed = false;
+
+  /* compare sliders */
+  const cmps = [...document.querySelectorAll('.cmp')];
+  cmps.forEach(c => {
+    const input = c.querySelector('input');
+    input.addEventListener('input', () => c.style.setProperty('--p', input.value + '%'));
+  });
+  const sweep = c => {
+    if (reduce || c.dataset.swept) return;
+    c.dataset.swept = '1';
+    const input = c.querySelector('input');
+    const keys = [[0, 50], [700, 92], [1700, 8], [2600, 50]];
+    const t0 = performance.now();
+    const step = now => {
+      const t = now - t0;
+      let k = keys.findIndex(([at]) => at > t);
+      if (k === -1) { c.style.setProperty('--p', '50%'); input.value = 50; return; }
+      const [a0, v0] = keys[k - 1], [a1, v1] = keys[k];
+      const x = (t - a0) / (a1 - a0), e = x < .5 ? 2 * x * x : 1 - ((-2 * x + 2) ** 2) / 2;
+      const v = v0 + (v1 - v0) * e;
+      c.style.setProperty('--p', v + '%'); input.value = v;
+      requestAnimationFrame(step);
+    };
+    setTimeout(() => requestAnimationFrame(step), 500);
+  };
+
+  /* which slide is on screen */
+  const show = i => {
+    if (i === cur && slides[i].classList.contains('in')) return;
+    cur = i;
+    const sl = slides[i];
+    sl.classList.add('in');
+    count.textContent = `${i + 1} / ${slides.length}`;
+    dotBtns.forEach((b, k) => b.classList.toggle('on', k === i));
+    const c = sl.querySelector('.cmp'); if (c) sweep(c);
+    if (sl.id === 'problem' && !boardPlayed) { boardPlayed = true; setTimeout(() => setFixed(true), reduce ? 0 : 1800); }
+  };
+  const findCurrent = () => {
+    const mid = deck.scrollTop + deck.clientHeight * 0.45;
+    let i = 0;
+    slides.forEach((sl, k) => { if (sl.offsetTop <= mid) i = k; });
+    show(i);
+  };
+  let ticking = false;
+  deck.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; findCurrent(); }); } }, { passive: true });
+  addEventListener('resize', findCurrent);
+
+  /* language */
+  const root = document.documentElement;
+  document.getElementById('lang').addEventListener('click', () => {
+    const ar = root.lang !== 'ar';
+    root.lang = ar ? 'ar' : 'en';
+    root.dir = ar ? 'rtl' : 'ltr';
+    try { localStorage.setItem('soit-lang', root.lang); } catch (e) {}
+    slides[cur].scrollIntoView();
+  });
+
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  cur = -1; findCurrent();
+}
+</script>
+</body>
+</html>
