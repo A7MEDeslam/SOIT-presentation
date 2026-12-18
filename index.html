@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOITmed before and after</title>
-<meta name="claude:search" content="An animated web presentation comparing the current SOITmed medical equipment website with a proposed redesign. Viewers move through full-screen slides and drag before-and-after sliders over the hero, categories, product cards, product page, mobile view, manufacturer logos and client logos, plus the scope of image work. Includes an English and Arabic language switch. Also called a redesign pitch or before/after showcase.">
+<meta name="claude:search" content="An animated web presentation comparing the current SOITmed medical equipment website with a proposed redesign. Viewers move through full-screen slides and drag before-and-after sliders over the hero, categories, product cards, product page, mobile view, manufacturer logos and client logos, plus the scope of image work and the total price. Includes an English and Arabic language switch. Also called a redesign pitch or before/after showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap">
 <script>document.documentElement.classList.add('js');try{const l=localStorage.getItem('soit-lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
@@ -158,6 +158,30 @@ html[dir=rtl] .sc ul{padding:0 18px 0 0}
 .total .n{font:700 clamp(30px,3.2vw,42px)/1 'Titillium Web',sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .total p{font-size:15px;color:#DCE6FA;max-width:52ch}
 @media(max-width:900px){.scope{grid-template-columns:minmax(0,1fr)}.sc.big{grid-row:auto}}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:24px;align-items:stretch}
+.pc{background:var(--btn);border-radius:20px;padding:26px 28px;color:#fff;display:flex;flex-direction:column;gap:6px}
+.pc .k{font-size:14px;font-weight:600;color:#DCE6FA}
+.pc .n{font:700 clamp(52px,6.4vw,92px)/1 'Titillium Web',sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;margin:4px 0}
+html[dir=rtl] .pc .n{text-align:right}
+.pc .n small{font-size:.36em;font-weight:600;margin-left:8px}
+.pc .u{font-size:15px;color:#DCE6FA}
+.split{margin-top:auto;padding-top:22px}
+.split .bar2{display:flex;height:14px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.18)}
+.split .bar2 i{display:block;background:#fff}
+.split .bar2 i+i{background:var(--amber)}
+.split .lg{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:#DCE6FA}
+.split .lg b{color:#fff;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.split .lg span:last-child b{color:var(--amber)}
+.inc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 24px}
+.inc .k{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.inc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.inc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;color:var(--soft);line-height:1.45}
+.inc li::before{content:"✓";color:var(--blue);font-weight:700}
+.inc li b{color:var(--ink);font-weight:600}
+.subs{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--amber);border-radius:16px;padding:14px 20px;font-size:15px;color:var(--soft);line-height:1.5}
+.subs .pct{font:700 30px/1 'Titillium Web',sans-serif;color:var(--amber);direction:ltr;unicode-bidi:isolate}
+.subs b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.price{grid-template-columns:minmax(0,1fr)}}
 
 /* next */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
@@ -172,7 +196,7 @@ html[dir=rtl] .sc ul{padding:0 18px 0 0}
 
 <header class="bar">
 <img src="img/logo.jpg" alt="SOITmed Medical Equipment" width="125" height="40">
-<div class="right"><span class="count" id="count">1 / 14</span><button class="lang" id="lang" type="button"><span class="en">عربي</span><span class="ar">English</span></button></div>
+<div class="right"><span class="count" id="count">1 / 15</span><button class="lang" id="lang" type="button"><span class="en">عربي</span><span class="ar">English</span></button></div>
 </header>
 <nav class="dots" id="dots" aria-label="Slides"></nav>
 <div class="nav"><button id="prev" type="button" aria-label="Previous slide">&#8592;</button><button id="next" type="button" aria-label="Next slide">&#8594;</button></div>
@@ -367,6 +391,27 @@ html[dir=rtl] .sc ul{padding:0 18px 0 0}
 </div>
 </section>
 
+<section class="slide" id="price">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Investment</span><span class="ar">التكلفة</span></p>
+<h2 class="rv" style="--d:1"><span class="en">One price for all of this work</span><span class="ar">سعر واحد شامل كل الشغل ده</span></h2>
+<div class="price">
+<div class="pc rv" style="--d:2"><p class="k"><span class="en">Total</span><span class="ar">الإجمالي</span></p><p class="n"><span class="cu" data-to="12000">12,000</span><small>EGP</small></p><p class="u"><span class="en">One price that covers everything in the list.</span><span class="ar">رقم واحد شامل كل اللي في اللستة.</span></p>
+<div class="split"><div class="bar2" aria-hidden="true"><i style="width:70%"></i><i style="width:30%"></i></div><p class="lg"><span><span class="en">Design and image work</span><span class="ar">التصميم وشغل الصور</span> <b dir="ltr">~70%</b></span><span><span class="en">Tool subscriptions</span><span class="ar">اشتراكات الأدوات</span> <b dir="ltr">~30%</b></span></p></div>
+</div>
+<div class="inc rv" style="--d:3"><p class="k"><span class="en">What the price includes</span><span class="ar">الرقم ده شامل</span></p>
+<ul>
+<li><span><span class="en"><b>UI/UX design</b> for the hero, categories, product cards, product page and logo sections, on desktop and mobile.</span><span class="ar"><b>تصميم UI/UX</b> للهيرو، والأقسام، وكروت المنتجات، وصفحة المنتج، وأجزاء اللوجوهات، ديسكتوب وموبايل.</span></span></li>
+<li><span><span class="en"><b>368–736 product images</b> for 92 devices: main image, angles and details.</span><span class="ar"><b>من 368 إلى 736 صورة منتج</b> لـ 92 جهاز: صورة رئيسية، وزوايا، وتفاصيل.</span></span></li>
+<li><span><span class="en"><b>48 manufacturer logo files</b>, light and dark, backgrounds removed.</span><span class="ar"><b>48 ملف لوجو للشركات</b>، لايت ودارك، من غير خلفية.</span></span></li>
+<li><span><span class="en"><b>312 client logo files</b>, light and dark, scanned seals redrawn as vectors.</span><span class="ar"><b>312 ملف لوجو للعملاء</b>، لايت ودارك، والأختام الاسكانر تتعاد vector.</span></span></li>
+<li><span><span class="en"><b>8 category images</b> and <b>2 hero banners</b>.</span><span class="ar"><b>8 صور أقسام</b> و<b>2 بانر للهيرو</b>.</span></span></li>
+<li><span><span class="en"><b>The image guide</b>, so the team uploads every new image the same way.</span><span class="ar"><b>دليل الصور</b>، عشان الفريق يرفع أي صورة جديدة بنفس الشكل.</span></span></li>
+</ul></div>
+<p class="subs rv" style="--d:4"><span class="pct" dir="ltr">~30%</span><span><span class="en"><b>About 30% of this price goes to subscriptions:</b> the AI and design tools that let us finish this amount of work faster, and for less, than doing every image by hand.</span><span class="ar"><b>حوالي 30% من الرقم ده رايح اشتراكات:</b> أدوات الـ AI والتصميم اللي بتخلينا نخلّص الكمية دي من الشغل أسرع، وبتكلفة أقل من إن كل صورة تتعمل بالإيد.</span></span></p>
+</div>
+</div>
+</section>
 <section class="slide" id="fixes">
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">Usability</span><span class="ar">تجربة الاستخدام</span></p>
@@ -488,7 +533,7 @@ html[dir=rtl] .sc ul{padding:0 18px 0 0}
     count.textContent = `${i + 1} / ${slides.length}`;
     dotBtns.forEach((b, k) => b.classList.toggle('on', k === i));
     const c = sl.querySelector('.cmp'); if (c) sweep(c);
-    if (sl.id === 'scope') countUp(sl);
+    if (sl.id === 'scope' || sl.id === 'price') countUp(sl);
     if (sl.id === 'problem' && !boardPlayed) { boardPlayed = true; setTimeout(() => setFixed(true), reduce ? 0 : 1800); }
   };
   const findCurrent = () => {
