@@ -251,8 +251,7 @@ html[dir=rtl] .tl-line{transform-origin:right center;background:linear-gradient(
 h2{font-size:clamp(28px,3.1vw,38px);margin-bottom:8px}
 .slide{padding-top:74px;padding-bottom:68px}
 .scope{margin-top:12px;gap:10px}.sc{padding:12px 16px}.sc .n{font-size:30px}.sc.big .n{font-size:40px}.sc ul{margin-top:6px;line-height:1.45}.views{margin-top:8px}.total{padding:10px 20px}
-.price{margin-top:10px;gap:10px}.pc{padding:20px 24px}.inc{padding:12px 18px}.inc ul{gap:3px}.inc li{font-size:13.5px;line-height:1.35}.inc .grp{margin:6px 0 3px}.inc .k{margin-bottom:6px}.subs{padding:10px 18px}
-}
+.price{margin-top:10px;gap:10px}.pc{padding:20px 24px}.inc{padding:12px 18px}.inc ul{gap:3px}.inc li{font-size:13.5px;line-height:1.35}.inc .grp{margin:6px 0 3px}.inc .k{margin-bottom:6px}}
 @media(min-width:901px){
 .cmp-wrap>.rv:first-child{width:100%;max-width:calc((100vh - 300px) * 1.6);justify-self:start}
 .phone-cmp{max-width:min(330px,calc((100vh - 340px) * .462 + 20px))}
@@ -270,6 +269,9 @@ h2{font-size:clamp(28px,3.1vw,38px);margin-bottom:8px}
 .chips>span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-weight:600;font-size:18px}
 .chips i{color:var(--blue);font-style:normal;font-size:24px}
 html[dir=rtl] .chips i{transform:scaleX(-1)}
+.three{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.three>span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.three i{font-style:normal;color:#DCE6FA;font-weight:700}
 .price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:24px;align-items:stretch}
 .pc{background:var(--btn);border-radius:20px;padding:26px 28px;color:#fff;display:flex;flex-direction:column;gap:6px}
 .pc .k{font-size:14px;font-weight:600;color:#DCE6FA}
@@ -277,22 +279,12 @@ html[dir=rtl] .chips i{transform:scaleX(-1)}
 html[dir=rtl] .pc .n{text-align:right}
 .pc .n small{font-size:.36em;font-weight:600;margin-left:8px}
 .pc .u{font-size:15px;color:#DCE6FA}
-.split{margin-top:auto;padding-top:22px}
-.split .bar2{display:flex;height:14px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.18)}
-.split .bar2 i{display:block;background:#fff}
-.split .bar2 i+i{background:var(--amber)}
-.split .lg{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:#DCE6FA}
-.split .lg b{color:#fff;font-weight:700;direction:ltr;unicode-bidi:isolate}
-.split .lg span:last-child b{color:var(--amber)}
 .inc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 24px}
 .inc .k{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px}
 .inc ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .inc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;color:var(--soft);line-height:1.45}
 .inc li::before{content:"✓";color:var(--blue);font-weight:700}
 .inc li b{color:var(--ink);font-weight:600}
-.subs{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--amber);border-radius:16px;padding:14px 20px;font-size:15px;color:var(--soft);line-height:1.5}
-.subs .pct{font:700 30px/1 'Titillium Web',sans-serif;color:var(--amber);direction:ltr;unicode-bidi:isolate}
-.subs b{color:var(--ink);font-weight:600}
 @media(max-width:900px){.price{grid-template-columns:minmax(0,1fr)}}
 
 /* next */
@@ -354,6 +346,7 @@ h2{margin-bottom:10px}
 .notes li{padding:12px 14px;font-size:14px}
 .need{padding-top:12vh}
 .chips{flex-direction:column;gap:6px;margin-top:24px}
+.three i{display:none}
 .chips>span{padding:10px 22px;font-size:16px;min-width:180px;text-align:center}
 .chips i{transform:rotate(90deg)}html[dir=rtl] .chips i{transform:rotate(90deg)}
 }
@@ -390,7 +383,7 @@ h2{margin-bottom:10px}
 <div class="item rv" style="--d:3"><img src="img/n75.jpg" alt="" width="480" height="480"><div><h3><span class="en">Lines and categories</span><span class="ar">الـ Lines والأقسام</span></h3><p><span class="en">Line, category, type, with product counts.</span><span class="ar">Line، وقسم، ونوع، وعدد الأجهزة في كل واحد.</span></p></div></div>
 <div class="item rv" style="--d:4"><img src="img/logos-tile.jpg" alt="" width="480" height="360"><div><h3><span class="en">Logos</span><span class="ar">اللوجوهات</span></h3><p><span class="en">Partners and clients, each with its own place and job.</span><span class="ar">الشركاء والعملاء، كل نوع ليه مكانه ووظيفته.</span></p></div></div>
 <div class="item rv" style="--d:5"><img src="img/n10166.jpg" alt="" width="480" height="480"><div><h3><span class="en">Products</span><span class="ar">المنتجات</span></h3><p><span class="en">Lighter cards, a clearer product page and mobile.</span><span class="ar">كروت أخف، وصفحة منتج أوضح، والموبايل.</span></p></div></div>
-<div class="item rv" style="--d:6"><img src="img/n69.jpg" alt="" width="480" height="480"><div><h3><span class="en">Product images</span><span class="ar">صور المنتجات</span></h3><p><span class="en">All images in one size and background.</span><span class="ar">كل الصور بمقاس وخلفية واحدة.</span></p></div></div>
+<div class="item rv" style="--d:6"><img src="img/n69.jpg" alt="" width="480" height="480"><div><h3><span class="en">Product images</span><span class="ar">صور المنتجات</span></h3><p><span class="en">The 92 current devices, one size and background.</span><span class="ar">الـ 92 جهاز الحاليين، بمقاس وخلفية واحدة.</span></p></div></div>
 </div>
 <p class="after rv" style="--d:7"><span class="en">Then: how we work, the price, and the one thing we need from you.</span><span class="ar">وبعدين: طريقة الشغل، والسعر، والحاجة الوحيدة اللي محتاجينها منكم.</span></p>
 </div>
@@ -572,9 +565,9 @@ h2{margin-bottom:10px}
 <section class="slide" id="scope">
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">Scope of work</span><span class="ar">حجم الشغل</span> <span class="gtag"><span class="en">Graphic work, not UI/UX · included</span><span class="ar">شغل جرافيك مش UI/UX · وداخل في الشغل</span></span></p>
-<h2 class="rv" style="--d:1"><span class="en">Every image on the site, redone to one standard</span><span class="ar">كل صورة على السايت، هتتعمل من أول وجديد بمعيار واحد</span></h2>
+<h2 class="rv" style="--d:1"><span class="en">Every image on the current site, redone to one standard</span><span class="ar">كل صورة على الموقع الحالي، هتتعمل من أول وجديد بمعيار واحد</span></h2>
 <div class="scope">
-<div class="sc big rv" style="--d:2"><p class="k"><span class="en">Product images · 92 devices</span><span class="ar">صور المنتجات · 92 جهاز</span></p><p class="n txt"><span class="en">All images</span><span class="ar">كل الصور</span></p><p class="u"><span class="en">for all 92 devices · 1200 × 1200</span><span class="ar">لكل الـ 92 جهاز · 1200 × 1200</span></p>
+<div class="sc big rv" style="--d:2"><p class="k"><span class="en">Product images · 92 devices</span><span class="ar">صور المنتجات · 92 جهاز</span></p><p class="n txt"><span class="en">The 92 current devices</span><span class="ar">الـ 92 جهاز الحاليين</span></p><p class="u"><span class="en">every image of each device · 1200 × 1200</span><span class="ar">كل صور كل جهاز · 1200 × 1200</span></p>
 <ul>
 <li><span class="en"><b>A main image</b> for every device, on the standard background.</span><span class="ar"><b>صورة رئيسية</b> لكل جهاز، على الخلفية الموحدة.</span></li>
 <li><span class="en"><b>Angle views:</b> side, front, top and back, so the full size and shape are clear.</span><span class="ar"><b>زوايا:</b> من الجنب، ومن قدام، ومن فوق، ومن ورا، عشان حجم الجهاز وشكله يبانوا كاملين.</span></li>
@@ -586,7 +579,7 @@ h2{margin-bottom:10px}
 <div class="sc rv" style="--d:4"><p class="k"><span class="en">Client logos · 156</span><span class="ar">لوجوهات العملاء · 156</span></p><p class="n"><span class="cu" data-to="312">312</span></p><p class="u"><span class="en">files: a light and a dark version each</span><span class="ar">ملف: نسخة لايت ونسخة دارك لكل لوجو</span></p><ul><li><span class="en">Backgrounds removed, cleaned up as regular images.</span><span class="ar">نشيل الخلفية وننضّفها، كصور عادية.</span></li></ul></div>
 <div class="sc rv" style="--d:5"><p class="k"><span class="en">Line and category images</span><span class="ar">صور الـ Lines والأقسام</span></p><p class="n"><span class="cu" data-to="9">9</span></p><p class="u"><span class="en">images · 800 × 600</span><span class="ar">صور · 800 × 600</span></p><ul><li><span class="en">4 lines and 5 Radiology categories, one clear device each.</span><span class="ar">4 Lines و5 أقسام في Radiology، جهاز واضح لكل واحد.</span></li></ul></div>
 <div class="sc rv" style="--d:6"><p class="k"><span class="en">Hero banner</span><span class="ar">بانر الهيرو</span></p><p class="n"><span class="cu" data-to="2">2</span></p><p class="u"><span class="en">images · desktop and mobile</span><span class="ar">صور · ديسكتوب وموبايل</span></p><ul><li><span class="en">1920 × 800 and 750 × 1000, no text inside.</span><span class="ar">1920 × 800 و750 × 1000، من غير كلام جوه الصورة.</span></li></ul></div>
-<div class="total rv" style="--d:7"><div><p class="k" style="color:#DCE6FA;font-size:14px;font-weight:600"><span class="en">In total</span><span class="ar">الإجمالي</span></p><p class="n txt"><span class="en">Every image on the site</span><span class="ar">كل صور الموقع</span></p></div><p><span class="en">Each file is exported to the image guide: fixed size, safe area, background and file name.</span><span class="ar">كل ملف هيطلع حسب دليل الصور: مقاس ثابت، ومساحة آمنة، وخلفية، واسم ملف.</span></p></div>
+<div class="total rv" style="--d:7"><div><p class="k" style="color:#DCE6FA;font-size:14px;font-weight:600"><span class="en">In total</span><span class="ar">الإجمالي</span></p><p class="n txt"><span class="en">Every image on the current site</span><span class="ar">كل صور الموقع الحالي</span></p></div><p><span class="en">Each file is exported to the image guide: fixed size, safe area, background and file name.</span><span class="ar">كل ملف هيطلع حسب دليل الصور: مقاس ثابت، ومساحة آمنة، وخلفية، واسم ملف.</span></p></div>
 </div>
 </div>
 </section>
@@ -645,8 +638,8 @@ h2{margin-bottom:10px}
 <p class="eyebrow rv"><span class="en">Investment</span><span class="ar">التكلفة</span></p>
 <h2 class="rv" style="--d:1"><span class="en">One price for all of this work</span><span class="ar">سعر واحد شامل كل الشغل ده</span></h2>
 <div class="price">
-<div class="pc rv" style="--d:2"><p class="k"><span class="en">Total</span><span class="ar">الإجمالي</span></p><p class="n"><span class="cu" data-to="12000">12,000</span><small>EGP</small></p><p class="u"><span class="en">One price that covers everything in the list.</span><span class="ar">رقم واحد شامل كل اللي في اللستة.</span></p>
-<div class="split"><div class="bar2" aria-hidden="true"><i style="width:70%"></i><i style="width:30%"></i></div><p class="lg"><span><span class="en">Design, code and images</span><span class="ar">التصميم والكود والصور</span> <b dir="ltr">~70%</b></span><span><span class="en">Tool subscriptions</span><span class="ar">اشتراكات الأدوات</span> <b dir="ltr">~30%</b></span></p></div>
+<div class="pc rv" style="--d:2"><p class="k"><span class="en">Total</span><span class="ar">الإجمالي</span></p><p class="n"><span class="cu" data-to="15000">15,000</span><small>EGP</small></p><p class="u"><span class="en">One price that covers everything in the list.</span><span class="ar">رقم واحد شامل كل اللي في اللستة.</span></p>
+<div class="three"><span>UI/UX</span><i aria-hidden="true">+</i><span>Front-end</span><i aria-hidden="true">+</i><span><span class="en">Image design</span><span class="ar">تصميم الصور</span></span></div>
 </div>
 <div class="inc rv" style="--d:3"><p class="k"><span class="en">What the price includes</span><span class="ar">الرقم ده شامل</span></p>
 <p class="grp"><span class="en">UI/UX design</span><span class="ar">تصميم UI/UX</span></p>
@@ -659,12 +652,11 @@ h2{margin-bottom:10px}
 </ul>
 <p class="grp"><span class="en">Image design · graphic work, separate from UI/UX</span><span class="ar">تصميم الصور · شغل جرافيك منفصل عن الـ UI/UX</span></p>
 <ul>
-<li><span><span class="en"><b>All product images</b> for the 92 devices: main image, angles and details.</span><span class="ar"><b>كل صور المنتجات</b> لـ 92 جهاز: صورة رئيسية، وزوايا، وتفاصيل.</span></span></li>
+<li><span><span class="en"><b>Product images for the 92 current devices:</b> main image, angles and details.</span><span class="ar"><b>صور الـ 92 جهاز الحاليين:</b> صورة رئيسية، وزوايا، وتفاصيل.</span></span></li>
 <li><span><span class="en"><b>48 manufacturer logo files</b> and <b>312 client logo files</b>, light and dark, backgrounds removed.</span><span class="ar"><b>48 ملف لوجو للشركات</b> و<b>312 ملف لوجو للعملاء</b>، لايت ودارك، من غير خلفية.</span></span></li>
 <li><span><span class="en"><b>9 line and category images</b> and <b>2 hero banners</b>.</span><span class="ar"><b>9 صور للـ Lines والأقسام</b> و<b>2 بانر للهيرو</b>.</span></span></li>
 <li><span><span class="en"><b>The image guide</b>, so the team uploads every new image the same way.</span><span class="ar"><b>دليل الصور</b>، عشان الفريق يرفع أي صورة جديدة بنفس الشكل.</span></span></li>
 </ul></div>
-<p class="subs rv" style="--d:4"><span class="pct" dir="ltr">~30%</span><span><span class="en"><b>About 30% of this price goes to subscriptions:</b> the AI and design tools that let us finish this amount of work faster, and for less, than doing every image by hand.</span><span class="ar"><b>حوالي 30% من الرقم ده رايح اشتراكات:</b> أدوات الـ AI والتصميم اللي بتخلينا نخلّص الكمية دي من الشغل أسرع، وبتكلفة أقل من إن كل صورة تتعمل بالإيد.</span></span></p>
 </div>
 </div>
 </section>
