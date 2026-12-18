@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOITmed image guide</title>
+<meta name="claude:search" content="An image size and style guide for the designers of the SOITmed medical equipment website. It gives fixed pixel sizes, safe areas and rules for hero banners, line and category images, product photos, detail shots, brand logos and client logos, with do and don't examples. Also called an image spec sheet or asset guidelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#10141B);--panel:light-dark(#F4F7FB,#171D27);--ink:light-dark(#14213D,#EEF2F8);--soft:light-dark(#4A5568,#AEBACB);
+--line:light-dark(#DCE4EF,#2A3344);--blue:light-dark(#1F56D1,#7DAEFF);--green:#8DC63F;--red:light-dark(#C2361F,#FF8A73);--frame:#EEF2F7;--dark:#10141B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Titillium Web',Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--soft);max-width:68ch}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+
+/* header */
+.top{background:var(--dark);color:#EEF2F8}
+.top .logo{width:180px;height:auto;margin-bottom:28px}
+.top h1{font-size:clamp(36px,5vw,52px);margin-bottom:14px}
+.top .lede{color:#C3CEDE}
+.top .lede b{color:#fff}
+.meta{font-size:14px;color:#8E9BB0;margin-top:6px}
+.compare{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:36px}
+.compare figure{margin:0}
+.compare figcaption{font-size:14px;color:#AEBACB;margin-top:10px}
+.compare figcaption b{color:#fff}
+.wall{border-radius:12px;background:#151A22}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#151A22;padding:8px;border-radius:12px}
+.grid8 img{border-radius:8px;aspect-ratio:1}
+@media(max-width:760px){.compare{grid-template-columns:minmax(0,1fr)}}
+
+/* nav */
+.links{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--panel)}
+.links a:hover,.links a:focus-visible{background:var(--blue);color:#fff;outline:none}
+@media(min-width:900px){.links{position:sticky;top:0;z-index:5}}
+
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:20px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:600;color:var(--soft);background:var(--panel)}
+td:first-child{font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* asset sections */
+section.band:nth-of-type(even){background:var(--panel)}
+.asset{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+@media(max-width:860px){.asset{grid-template-columns:minmax(0,1fr)}}
+.asset.wide{grid-template-columns:minmax(0,1fr)}
+.asset.wide .rules{columns:2 300px;column-gap:48px}
+.spec{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.spec span{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+section.band:nth-of-type(odd) .spec span{background:var(--panel)}
+.rules{margin:0;padding-left:20px}
+.rules li{margin-bottom:10px}
+.rules b{color:var(--ink)}
+
+/* frames with dimension marks */
+.frame{position:relative;background:var(--frame);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.frame>img{width:100%;height:100%!important;object-fit:cover}
+.safe{position:absolute;border:2px dashed var(--blue);border-radius:4px;pointer-events:none}
+.tag{position:absolute;font-size:12px;font-weight:600;background:var(--blue);color:#fff;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.dim{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:8px}
+.textzone{position:absolute;left:0;top:0;bottom:0;width:45%;background:rgba(31,86,209,.06);border-right:2px dashed var(--blue);display:flex;flex-direction:column;justify-content:center;padding:0 5%}
+.textzone .eyebrow{font-size:clamp(9px,1vw,13px);font-weight:600;color:#1F56D1;margin-bottom:4px}
+.textzone .head{font-family:'Titillium Web',sans-serif;font-weight:700;font-size:clamp(15px,2.3vw,30px);line-height:1.08;color:#14213D;margin-bottom:8px}
+.textzone .btns{display:flex;gap:6px}
+.textzone .btns span{font-size:clamp(8px,.9vw,12px);font-weight:600;padding:4px 10px;border-radius:6px;background:#1F56D1;color:#fff}
+.textzone .btns span+span{background:transparent;color:#1F56D1;box-shadow:inset 0 0 0 1px #1F56D1}
+.mtext{position:absolute;left:0;right:0;top:0;height:40%;background:rgba(31,86,209,.06);border-bottom:2px dashed var(--blue);padding:10%;display:flex;flex-direction:column;justify-content:center}
+.mtext .head{font-family:'Titillium Web',sans-serif;font-weight:700;font-size:clamp(14px,1.8vw,20px);line-height:1.1;color:#14213D}
+.herogrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:end}
+.cap{font-size:13px;color:var(--soft);margin-top:8px}
+
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px;padding:0;list-style:none}
+.cats li{font-size:14px;padding:8px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.cats li span{color:var(--soft)}
+.lvl{font-size:13px;font-weight:600;color:var(--soft);margin-top:14px}
+.lvl+.cats{margin-top:6px}
+
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:600px){.row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row4 figure{margin:0}
+.row4 img{border-radius:8px;aspect-ratio:1;object-fit:cover}
+.row4 figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.slot{aspect-ratio:1;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:600;color:var(--soft);padding:10px;background:var(--bg)}
+
+.logo-demo{aspect-ratio:2/1;background:repeating-conic-gradient(light-dark(#E9EDF3,#222a37) 0 25%,transparent 0 50%) 0 0/20px 20px;display:flex;align-items:center;justify-content:center}
+.client-demo{aspect-ratio:1;max-width:420px;margin:0 auto;background:repeating-conic-gradient(light-dark(#E9EDF3,#222a37) 0 25%,transparent 0 50%) 0 0/20px 20px}
+.client-demo .circle{position:absolute;left:8.333%;top:8.333%;width:83.333%;height:83.333%;border:2px dashed var(--blue);border-radius:50%}
+.client-demo .sq{position:absolute;left:14.6%;top:14.6%;width:70.8%;height:70.8%;border:2px dotted var(--soft);border-radius:4px}
+.client-demo .mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 clamp(18px,3vw,28px) "Titillium Web",sans-serif;color:light-dark(#14213D,#EEF2F8)}
+.logo-demo .wordmark{font-family:'Titillium Web',sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,40px);color:#1F56D1;letter-spacing:.02em}
+
+/* do & don't */
+.dd{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
+.dd figure{margin:0;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.dd img{aspect-ratio:1;object-fit:cover;width:100%}
+.dd figcaption{padding:12px 14px;font-size:14px}
+.dd .v{font-weight:700;display:block;margin-bottom:2px}
+.dd .no .v{color:var(--red)}
+.dd .yes .v{color:#3E7D12}
+:root[data-theme=dark] .dd .yes .v{color:var(--green)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dd .yes .v{color:var(--green)}}
+
+/* export */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.codebox{position:relative;background:var(--dark);color:#DCE6F5;border-radius:12px}
+.codebox pre{margin:0;padding:18px 20px;line-height:1.7;overflow-x:auto}
+.copy{position:absolute;top:10px;right:10px;font:600 13px Inter,sans-serif;border:0;border-radius:8px;padding:8px 14px;min-height:36px;background:#2A3344;color:#fff;cursor:pointer}
+.copy:focus-visible{outline:2px solid #7DAEFF;outline-offset:2px}
+.check{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 28px}
+.check li{display:flex;gap:10px;align-items:flex-start}
+.check svg{flex:none;margin-top:3px}
+footer{font-size:14px;color:var(--soft)}
+
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<img class="logo" src="img/logo.jpg" alt="SOITmed Medical Equipment logo" width="180" height="58">
+<h1>SOITmed image guide</h1>
+<p class="lede">Every image on soitmed.com uses one of <b>six fixed sizes</b>. Product photos are <b>1200 × 1200 px</b>, the product centred and filling about 80% of the frame, on <b>one flat background (#EEF2F7)</b>. No text is ever placed inside an image.</p>
+<p class="meta">For the design team · Version 1 · December 2026</p>
+<div class="compare">
+<figure><img class="wall" src="img/wall.jpg" alt="All current product images side by side, in many sizes and backgrounds" width="1672" height="632"><figcaption><b>Today:</b> 92 product photos, 92 different sizes and backgrounds.</figcaption></figure>
+<figure><div class="grid8">
+<img src="img/p75.jpg" alt="C-Arm TCA6R in the standard frame" width="600" height="600">
+<img src="img/p68.jpg" alt="Jumong General X-ray in the standard frame" width="600" height="600">
+<img src="img/p69.jpg" alt="Poskom 100 portable X-ray in the standard frame" width="600" height="600">
+<img src="img/p79.jpg" alt="Garion C-Arm in the standard frame" width="600" height="600">
+<img src="img/p10170.jpg" alt="TMB 400 DR mobile X-ray in the standard frame" width="600" height="600">
+<img src="img/p10166.jpg" alt="CH 8300 hematology analyzer in the standard frame" width="600" height="600">
+<img src="img/p10122.jpg" alt="Star TRC physiotherapy device in the standard frame" width="600" height="600">
+<img src="img/p10153.jpg" alt="VIVIX-S flat panel detector in the standard frame" width="600" height="600">
+</div><figcaption><b>With this guide:</b> one frame, one background, one scale.</figcaption></figure>
+</div>
+</div>
+</header>
+
+<nav class="links" aria-label="Sections">
+<a href="#reference">Quick reference</a><a href="#hero">Hero banner</a><a href="#category">Line and category image</a><a href="#product">Product image</a><a href="#details">Detail images</a><a href="#logos">Brand logos</a><a href="#clients">Client logos</a><a href="#dodont">Do and don’t</a><a href="#export">Export and naming</a><a href="#checklist">Checklist</a>
+</nav>
+
+<section class="band" id="reference">
+<div class="wrap">
+<h2>Quick reference</h2>
+<p class="lede">Export every image at exactly these sizes. They are at least twice the size shown on screen, so they stay sharp on high-resolution displays.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Image</th><th>Size (px)</th><th>Ratio</th><th>Safe area</th><th>Format</th><th>Max file</th></tr></thead>
+<tbody>
+<tr><td>Hero banner, desktop</td><td class="num">1920 × 800</td><td>12:5</td><td>Left 45% kept clear for text</td><td>WebP</td><td class="num">400 KB</td></tr>
+<tr><td>Hero banner, mobile</td><td class="num">750 × 1000</td><td>3:4</td><td>Top 40% kept clear for text</td><td>WebP</td><td class="num">250 KB</td></tr>
+<tr><td>Line and category image</td><td class="num">800 × 600</td><td>4:3</td><td>Product inside 640 × 480</td><td>WebP or PNG</td><td class="num">150 KB</td></tr>
+<tr><td>Product main image</td><td class="num">1200 × 1200</td><td>1:1</td><td>Product inside 960 × 960</td><td>WebP or PNG</td><td class="num">300 KB</td></tr>
+<tr><td>Product detail image</td><td class="num">1200 × 1200</td><td>1:1</td><td>Subject inside 1040 × 1040</td><td>WebP</td><td class="num">300 KB</td></tr>
+<tr><td>Brand logo</td><td class="num">400 × 200</td><td>2:1</td><td>Logo inside 320 × 120</td><td>PNG or SVG</td><td class="num">50 KB</td></tr>
+<tr><td>Client logo</td><td class="num">480 × 480</td><td>1:1</td><td>Round seals inside a 400 px circle; other shapes inside 340 × 340; light and dark</td><td>PNG</td><td class="num">60 KB</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="hero">
+<div class="wrap">
+<h2>Hero banner</h2>
+<p class="lede">The first thing visitors see. It shows who SOITmed is and what it supplies. The headline and buttons are added in code, on top of the image.</p>
+<div class="asset wide">
+<div class="herogrid">
+<div>
+<div class="frame" style="aspect-ratio:12/5">
+<img src="img/hero-desktop.jpg" alt="Hero background with an X-ray system and a C-Arm on the right" width="1920" height="800">
+<div class="textzone"><div class="eyebrow">Medical equipment supplier since 1990</div><div class="head">Trusted medical equipment for every hospital in Egypt</div><div class="btns"><span>Browse products</span><span>Request a quote</span></div></div>
+<div class="safe" style="left:50%;right:4.2%;top:10%;bottom:10%"></div>
+<span class="tag" style="right:4.2%;top:10%;transform:translateY(-100%)">Subject zone</span>
+</div>
+<div class="dim"><span>Desktop · 1920 × 800</span><span>Text zone is HTML, not part of the image</span></div>
+</div>
+<div>
+<div class="frame" style="aspect-ratio:3/4">
+<img src="img/hero-mobile.jpg" alt="Mobile hero background with a C-Arm in the lower half" width="750" height="1000">
+<div class="mtext"><div class="head">Trusted medical equipment</div></div>
+</div>
+<div class="dim"><span>Mobile · 750 × 1000</span></div>
+</div>
+</div>
+<div>
+<div class="spec"><span>1920 × 800 desktop</span><span>750 × 1000 mobile</span><span>WebP</span></div>
+<ul class="rules">
+<li><b>No text, logos or buttons in the image.</b> They are added in code, so they can be edited and translated.</li>
+<li><b>Desktop:</b> keep the left 45% calm, background only. Products sit in the right half.</li>
+<li><b>Mobile:</b> keep the top 40% calm. Products sit in the lower part.</li>
+<li>Mobile is its own composition, not a crop of the desktop banner.</li>
+<li>Keep products at least 80 px from every edge.</li>
+<li>Light background with a soft brand-blue glow, so product photos on white blend in.</li>
+</ul>
+<p class="cap">The headline in the example is placeholder copy.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="category">
+<div class="wrap">
+<h2>Line and category image</h2>
+<p class="lede">One image per line card and per category card. It tells visitors at a glance that this is a section, not a single product.</p>
+<div class="asset">
+<div>
+<div class="frame" style="aspect-ratio:4/3">
+<img src="img/p75.jpg" alt="C-Arm centred in a 4 by 3 category frame" width="600" height="600" style="object-fit:contain">
+<div class="safe" style="left:10%;right:10%;top:10%;bottom:10%"></div>
+<span class="tag" style="left:10%;top:10%;transform:translateY(-100%)">640 × 480 safe area</span>
+</div>
+<div class="dim"><span>800 × 600</span><span>Name and count are HTML, under the image</span></div>
+</div>
+<div>
+<div class="spec"><span>800 × 600</span><span>4:3</span><span>#EEF2F7 or transparent</span></div>
+<ul class="rules">
+<li>One product that clearly represents the line or category, centred.</li>
+<li>The product stays inside the 640 × 480 safe area.</li>
+<li><b>No text in the image.</b> The name and product count are added in code.</li>
+<li>Same background, angle and lighting as the product images.</li>
+</ul>
+<p style="margin-top:16px"><b>Images to design</b> (draft structure from the live site, to be confirmed with the client's list):</p>
+<p class="lvl">Lines · 4</p>
+<ul class="cats">
+<li>Radiology <span>· 48</span></li><li>Ultrasound <span>· 10</span></li><li>Physiotherapy <span>· 24</span></li><li>Dermatology <span>· soon</span></li>
+</ul>
+<p class="lvl">Radiology categories · 5</p>
+<ul class="cats">
+<li>X-Ray <span>· 20</span></li><li>DR panels <span>· 6</span></li><li>Mammography <span>· 10</span></li><li>C-Arm <span>· 9</span></li><li>DEXA <span>· 3</span></li>
+</ul>
+<p class="cap">Numbers are the current products in each line or category. Ultrasound and Physiotherapy have one category each, so their line image is reused. 10 products have no line yet.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="product">
+<div class="wrap">
+<h2>Product main image</h2>
+<p class="lede">The image on every product card and at the top of every product page. Consistency matters more than anything else here.</p>
+<div class="asset">
+<div>
+<div class="frame" style="aspect-ratio:1">
+<img src="img/p69.jpg" alt="Portable X-ray centred in the 1200 by 1200 frame" width="600" height="600">
+<div class="safe" style="left:10%;right:10%;top:10%;bottom:10%"></div>
+<span class="tag" style="left:10%;top:10%;transform:translateY(-100%)">960 × 960 product area</span>
+<span class="tag" style="left:0;top:50%;transform:translateY(-50%)">120</span>
+<span class="tag" style="right:0;top:50%;transform:translateY(-50%)">120</span>
+</div>
+<div class="dim"><span>1200 × 1200</span><span>Background #EEF2F7</span></div>
+</div>
+<div>
+<div class="spec"><span>1200 × 1200</span><span>1:1</span><span>#EEF2F7 or transparent PNG</span></div>
+<ul class="rules">
+<li><b>The product alone.</b> No props, people, hands or scenery.</li>
+<li>Its longest side is <b>960 px</b> (80% of the frame), centred, with 120 px clear on every side.</li>
+<li><b>Background:</b> solid #EEF2F7, or a transparent PNG. Never white, grey boxes, gradients or photos.</li>
+<li><b>Angle:</b> three-quarter front view, camera at mid-height of the product. The same for every product.</li>
+<li>A soft contact shadow is fine (15% opacity or less). No hard drop shadows.</li>
+<li>Remove watermarks, supplier logos, text and dimension lines.</li>
+<li>If the supplier photo is smaller than 960 px, don’t upscale it. Ask for a better photo.</li>
+</ul>
+</div>
+</div>
+<div class="row4">
+<figure><img src="img/p75.jpg" alt="C-Arm TCA6R main image" width="600" height="600" loading="lazy"><figcaption>TCA6R · C-Arm</figcaption></figure>
+<figure><img src="img/p68.jpg" alt="Jumong General X-ray main image" width="600" height="600" loading="lazy"><figcaption>Jumong General · X-Ray</figcaption></figure>
+<figure><img src="img/p10166.jpg" alt="CH 8300 hematology analyzer main image" width="600" height="600" loading="lazy"><figcaption>CH 8300 · Hematology</figcaption></figure>
+<figure><img src="img/p10153.jpg" alt="VIVIX-S flat panel main image" width="600" height="600" loading="lazy"><figcaption>VIVIX-S 2530FW · Flat panel</figcaption></figure>
+</div>
+<p class="cap">These are today’s supplier photos placed in the standard frame. Redrawn or re-shot images will look cleaner still.</p>
+</div>
+</section>
+
+<section class="band" id="details">
+<div class="wrap">
+<h2>Product detail images</h2>
+<p class="lede">The gallery on each product page. They show what the customer receives and the parts that matter.</p>
+<div class="asset">
+<div class="row4" style="margin-top:0">
+<figure><img src="img/p69.jpg" alt="Main image of the portable X-ray" width="600" height="600"><figcaption>1 · Main</figcaption></figure>
+<figure><div class="slot">Box and packaging</div><figcaption>2 · Box</figcaption></figure>
+<figure><div class="slot">Parts and accessories</div><figcaption>3 · Parts</figcaption></figure>
+<figure><div class="slot">Screen or control panel close-up</div><figcaption>4 · Close-up</figcaption></figure>
+</div>
+<div>
+<div class="spec"><span>1200 × 1200</span><span>1:1</span><span>3 to 6 per product</span></div>
+<ul class="rules">
+<li>Same size and background as the main image, so the gallery feels like one set.</li>
+<li><b>Fixed order:</b> main, box, parts and accessories, close-up, then in use (optional).</li>
+<li>Close-ups may fill more of the frame: keep the subject inside 1040 × 1040.</li>
+<li>Show every part that ships with the device, laid out neatly.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="logos">
+<div class="wrap">
+<h2>Brand logos</h2>
+<p class="lede">The logos of the manufacturers SOITmed works with. Today they sit in white boxes at very different sizes, and the files range from small JPEGs to BMPs.</p>
+<div class="asset">
+<div>
+<div class="frame logo-demo">
+<span class="wordmark">BRAND</span>
+<div class="safe" style="left:10%;right:10%;top:20%;bottom:20%"></div>
+<span class="tag" style="left:10%;top:20%;transform:translateY(-100%)">320 × 120 logo area</span>
+</div>
+<div class="dim"><span>400 × 200 · transparent</span><span>Placeholder logo</span></div>
+</div>
+<div>
+<div class="spec"><span>400 × 200</span><span>2:1</span><span>PNG or SVG, transparent</span></div>
+<ul class="rules">
+<li><b>Transparent background.</b> No white box behind the logo.</li>
+<li>Wide wordmarks fill the width of the 320 × 120 area; square marks fill its height. All logos should look the same size.</li>
+<li>Use the full-colour version, exported from a vector source.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="clients">
+<div class="wrap">
+<h2>Client logos</h2>
+<p class="lede">The hospitals, authorities and clinics that use SOITmed equipment. Most are round seals. Today they are 160 px scans, too small to read, and have no names.</p>
+<div class="asset">
+<div>
+<div class="frame client-demo">
+<div class="circle"></div><div class="sq"></div><span class="mark">SEAL</span>
+<span class="tag" style="left:50%;top:8.333%;transform:translate(-50%,-110%)">400 px circle</span>
+</div>
+<div class="dim"><span>480 × 480 · transparent</span><span>Dotted: 340 × 340 for non-round logos</span></div>
+</div>
+<div>
+<div class="spec"><span>480 × 480</span><span>1:1</span><span>PNG, transparent</span></div>
+<ul class="rules">
+<li><b>Round seals</b> fill the 400 px circle, centred.</li>
+<li><b>Square or wide logos</b> fit inside the 340 × 340 square, so they look the same size as the seals.</li>
+<li><b>Transparent background.</b> No white square, grey box or paper texture from a scan.</li>
+<li><b>Two versions:</b> a dark one in #14213D for light backgrounds and a white one for dark backgrounds. The site adds the circle frame in code.</li>
+<li>If only a blurry scan exists, <b>clean it up and remove the background</b>, from the clearest copy you can find. No redrawing. Start with the 12 clients shown on the home page.</li>
+<li><b>Send the name with every logo,</b> in English and Arabic, and its group: Public, Private or Vet.</li>
+</ul>
+</div>
+</div>
+<div class="dd" style="grid-template-columns:repeat(auto-fill,minmax(200px,260px))">
+<figure class="no"><img src="img/dont-client-scan.jpg" alt="A client logo scanned with a grey background box" width="600" height="600" loading="lazy"><figcaption><span class="v">Don’t</span>A low-resolution scan with its own grey box.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="dodont">
+<div class="wrap">
+<h2>Do and don’t</h2>
+<p class="lede">Real examples from the current site.</p>
+<div class="dd">
+<figure class="no"><img src="img/dont-whitebox.jpg" alt="Product photo with a white box inside a dark card" width="820" height="840" loading="lazy"><figcaption><span class="v">Don’t</span>White photo background inside a dark card.</figcaption></figure>
+<figure class="no"><img src="img/p88.jpg" alt="Ultrasound photo with its own grey background box" width="600" height="600" loading="lazy"><figcaption><span class="v">Don’t</span>A grey box from the supplier photo.</figcaption></figure>
+<figure class="no"><img src="img/p10149.jpg" alt="Device photo with a coloured background" width="600" height="600" loading="lazy"><figcaption><span class="v">Don’t</span>Coloured or scenic backgrounds.</figcaption></figure>
+<figure class="no"><img src="img/dont-text.jpg" alt="Banner image with the words C-Arm written inside it" width="640" height="740" loading="lazy"><figcaption><span class="v">Don’t</span>Text written inside the image.</figcaption></figure>
+<figure class="no"><img src="img/p10130.jpg" alt="Mammography device cropped at the edges" width="600" height="600" loading="lazy"><figcaption><span class="v">Don’t</span>Product cut off at the edges.</figcaption></figure>
+<figure class="yes"><img src="img/p79.jpg" alt="C-Arm centred on the standard background" width="600" height="600" loading="lazy"><figcaption><span class="v">Do</span>Product alone, centred, standard background.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="export">
+<div class="wrap">
+<h2>Export and naming</h2>
+<div class="two">
+<div>
+<ul class="rules">
+<li><b>Colour:</b> sRGB, 8-bit.</li>
+<li><b>WebP</b> at quality 80 to 85 for photos. <b>PNG</b> only when transparency is needed.</li>
+<li>Export at exactly the size in the quick reference. Don’t let tools add padding or resize.</li>
+<li>Stay under the max file size. If an image is too heavy, lower the quality, not the size.</li>
+<li><b>File names:</b> lowercase, words joined with hyphens, using the product model.</li>
+</ul>
+</div>
+<div class="codebox">
+<button class="copy" id="copyNames" type="button">Copy</button>
+<pre id="names">hero-desktop.webp
+hero-mobile.webp
+line-radiology.webp
+category-x-ray.webp
+product-tca6r-main.webp
+product-tca6r-box.webp
+product-tca6r-parts.webp
+product-tca6r-closeup.webp
+brand-technix.png
+client-public-cairo-university-hospitals.png</pre>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="checklist">
+<div class="wrap">
+<h2>Checklist before upload</h2>
+<ul class="check">
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Size matches the quick reference exactly.</li>
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Background is #EEF2F7 or transparent.</li>
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Product sits inside the safe area, nothing cut off.</li>
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>No text, watermark or supplier logo in the image.</li>
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Same angle and lighting as the other products.</li>
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>File is WebP or PNG and under the max size.</li>
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>File name follows the naming pattern.</li>
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Detail images follow the fixed order.</li>
+<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="var(--blue)"/><path d="M5 9.2l2.6 2.6L13 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Every client logo comes with its English and Arabic name.</li>
+</ul>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">SOITmed image guide · Questions about a size or an exception go to the web team before export.</div></footer>
+
+<script>
+{
+  const btn = document.getElementById('copyNames');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('names').textContent);
+      btn.textContent = 'Copied';
+    } catch (e) {
+      btn.textContent = 'Select and copy';
+    }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+  });
+}
+</script>
+</body>
+</html>

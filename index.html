@@ -225,8 +225,8 @@ html[dir=rtl] .pop{--sx:-1}
 .inc .grp{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 6px}
 html[lang=ar] .inc .grp{text-transform:none;letter-spacing:0}
 .inc .grp:first-of-type{margin-top:0}
-.tl{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:30px}
-.tl-line{position:absolute;inset-inline-start:22px;inset-inline-end:calc((100% - 70px) / 6 - 22px);top:21px;height:3px;background:linear-gradient(90deg,var(--btn),#2FB592);border-radius:3px;transform-origin:left center;transition:transform 1.4s cubic-bezier(.4,0,.2,1) .3s}
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:30px}
+.tl-line{position:absolute;inset-inline-start:22px;inset-inline-end:calc((100% - 72px) / 5 - 22px);top:21px;height:3px;background:linear-gradient(90deg,var(--btn),#2FB592);border-radius:3px;transform-origin:left center;transition:transform 1.4s cubic-bezier(.4,0,.2,1) .3s}
 html[dir=rtl] .tl-line{transform-origin:right center;background:linear-gradient(-90deg,var(--btn),#2FB592)}
 .js .tl-line{transform:scaleX(0)}
 .js .slide.in .tl-line{transform:none}
@@ -263,6 +263,13 @@ h2{font-size:clamp(28px,3.1vw,38px);margin-bottom:8px}
 .fixes{margin-top:16px;gap:8px}.fx{padding:10px 16px}
 .notes{gap:12px}.notes li{padding:12px 16px;font-size:15px}
 }
+.after{margin-top:22px;color:var(--soft);font-size:16px}
+.need{text-align:center;display:flex;flex-direction:column;align-items:center}
+.need .lede{margin-inline:auto}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:34px}
+.chips>span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-weight:600;font-size:18px}
+.chips i{color:var(--blue);font-style:normal;font-size:24px}
+html[dir=rtl] .chips i{transform:scaleX(-1)}
 .price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:24px;align-items:stretch}
 .pc{background:var(--btn);border-radius:20px;padding:26px 28px;color:#fff;display:flex;flex-direction:column;gap:6px}
 .pc .k{font-size:14px;font-weight:600;color:#DCE6FA}
@@ -301,13 +308,12 @@ html[dir=rtl] .pc .n{text-align:right}
 
 <header class="bar">
 <img src="img/logo.jpg" alt="SOITmed Medical Equipment" width="125" height="40">
-<div class="right"><span class="count" id="count">1 / 17</span><button class="lang" id="lang" type="button"><span class="en">عربي</span><span class="ar">English</span></button></div>
+<div class="right"><span class="count" id="count">1 / 18</span><button class="lang" id="lang" type="button"><span class="en">عربي</span><span class="ar">English</span></button></div>
 </header>
 <nav class="dots" id="dots" aria-label="Slides"></nav>
 <div class="nav"><button id="prev" type="button" aria-label="Previous slide">&#8592;</button><button id="next" type="button" aria-label="Next slide">&#8594;</button></div>
 
 <main class="deck" id="deck">
-
 <section class="slide" id="intro">
 <div class="in-wrap cover">
 <div>
@@ -323,14 +329,15 @@ html[dir=rtl] .pc .n{text-align:right}
 <section class="slide" id="agenda">
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">What changes</span><span class="ar">إيه اللي هيتغير</span></p>
-<h2 class="rv" style="--d:1"><span class="en">Five things we’ll improve</span><span class="ar">5 حاجات هنطورها</span></h2>
+<h2 class="rv" style="--d:1"><span class="en">Five things we’ll improve, in the order a visitor sees them</span><span class="ar">5 حاجات هنطورها، بنفس ترتيب ما الزائر بيشوفها</span></h2>
 <div class="four">
 <div class="item rv" style="--d:2"><img src="img/hero-visual.jpg" alt="" width="1920" height="1280"><div><h3><span class="en">Hero</span><span class="ar">الهيرو</span></h3><p><span class="en">One banner that says who SOITmed is, instead of two sliders.</span><span class="ar">بانر واحد بيقول SOITmed مين، بدل سلايدرين.</span></p></div></div>
 <div class="item rv" style="--d:3"><img src="img/n75.jpg" alt="" width="480" height="480"><div><h3><span class="en">Lines and categories</span><span class="ar">الـ Lines والأقسام</span></h3><p><span class="en">Line, category, type, with product counts.</span><span class="ar">Line، وقسم، ونوع، وعدد الأجهزة في كل واحد.</span></p></div></div>
-<div class="item rv" style="--d:4"><img src="img/n69.jpg" alt="" width="480" height="480"><div><h3><span class="en">Product images</span><span class="ar">صور المنتجات</span></h3><p><span class="en">One fixed size and background for all 92 products.</span><span class="ar">مقاس وخلفية ثابتين لكل الـ 92 منتج.</span></p></div></div>
-<div class="item rv" style="--d:5"><img src="img/n10166.jpg" alt="" width="480" height="480"><div><h3><span class="en">Usability</span><span class="ar">تجربة الاستخدام</span></h3><p><span class="en">Numbers, names, paging and a lighter mobile card.</span><span class="ar">الأرقام، والأسماء، والصفحات، وكارت أخف على الموبايل.</span></p></div></div>
-<div class="item rv" style="--d:6"><img src="img/logos-tile.jpg" alt="" width="480" height="360"><div><h3><span class="en">Logos</span><span class="ar">اللوجوهات</span></h3><p><span class="en">Brands and clients in calm grey grids.</span><span class="ar">الشركات والعملاء في جريد رمادي هادي.</span></p></div></div>
+<div class="item rv" style="--d:4"><img src="img/logos-tile.jpg" alt="" width="480" height="360"><div><h3><span class="en">Logos</span><span class="ar">اللوجوهات</span></h3><p><span class="en">Partners and clients, each with its own place and job.</span><span class="ar">الشركاء والعملاء، كل نوع ليه مكانه ووظيفته.</span></p></div></div>
+<div class="item rv" style="--d:5"><img src="img/n10166.jpg" alt="" width="480" height="480"><div><h3><span class="en">Products</span><span class="ar">المنتجات</span></h3><p><span class="en">Lighter cards, a clearer product page and mobile.</span><span class="ar">كروت أخف، وصفحة منتج أوضح، والموبايل.</span></p></div></div>
+<div class="item rv" style="--d:6"><img src="img/n69.jpg" alt="" width="480" height="480"><div><h3><span class="en">Product images</span><span class="ar">صور المنتجات</span></h3><p><span class="en">All images in one size and background.</span><span class="ar">كل الصور بمقاس وخلفية واحدة.</span></p></div></div>
 </div>
+<p class="after rv" style="--d:7"><span class="en">Then: how we work, the price, and the one thing we need from you.</span><span class="ar">وبعدين: طريقة الشغل، والسعر، والحاجة الوحيدة اللي محتاجينها منكم.</span></p>
 </div>
 </section>
 
@@ -389,11 +396,72 @@ html[dir=rtl] .pc .n{text-align:right}
 <div class="plan">
 <div class="rv" style="--d:4"><h4><i>1</i><span class="en">Confirm the tree</span><span class="ar">نأكد التقسيمة</span></h4><p><span class="en">Match the lines and names to your product list.</span><span class="ar">نظبط الـ Lines والأسامي على لستة منتجاتكم.</span></p></div>
 <div class="rv" style="--d:5"><h4><i>2</i><span class="en">Place every device</span><span class="ar">نحط كل جهاز في مكانه</span></h4><p><span class="en">Each of the 92 gets one line, one category and one type.</span><span class="ar">كل جهاز من الـ 92 ياخد Line وقسم ونوع.</span></p></div>
-<div class="rv" style="--d:6"><h4><i>3</i><span class="en">Design the pages</span><span class="ar">نصمم الصفحات</span></h4><p><span class="en">Line cards, category cards with counts, and type filters.</span><span class="ar">كروت Lines، وكروت أقسام بالعدد، وفلاتر للأنواع.</span></p></div>
-<div class="rv" style="--d:7"><h4><i>4</i><span class="en">Set it in the dashboard</span><span class="ar">نثبتها في الـ dashboard</span></h4><p><span class="en">New products are added under a line, so they land in the right place.</span><span class="ar">أي منتج جديد يتضاف تحت Line، فيظهر في مكانه الصح.</span></p></div>
+<div class="rv" style="--d:6"><h4><i>3</i><span class="en">Design the pages</span><span class="ar">نصمم الصفحات</span></h4><p><span class="en">On the site the tree becomes pages: line cards, then category cards with counts, then type filters.</span><span class="ar">على الموقع الشجرة دي بتبقى صفحات: كروت Lines، وبعدين كروت أقسام بالعدد، وبعدين فلاتر للأنواع.</span></p></div>
+<div class="rv" style="--d:7"><h4><i>4</i><span class="en">Your team sets it in the dashboard</span><span class="ar">فريقكم يثبتها في الـ dashboard</span></h4><p><span class="en">New products are added under a line, so they land in the right place.</span><span class="ar">أي منتج جديد يتضاف تحت Line، فيظهر في مكانه الصح.</span></p></div>
 </div>
 </div>
 </section>
+
+<section class="slide" id="logo-types">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Partners and clients</span><span class="ar">الشركاء والعملاء</span></p>
+<h2 class="rv" style="--d:1"><span class="en">Two kinds of logos, two different jobs</span><span class="ar">نوعين لوجوهات، وكل نوع ليه وظيفة</span></h2>
+<div class="lt">
+<div class="pm rv" style="--d:2" aria-hidden="true"><p class="th"><span class="en">Home page, top to bottom</span><span class="ar">الصفحة الرئيسية من فوق لتحت</span></p>
+<i class="hero">Hero</i><i>Product lines</i><i class="pa"><span class="en">Partners</span><span class="ar">الشركاء</span></i><i><span class="en">Featured products</span><span class="ar">منتجات مميزة</span></i><i><span class="en">About SOITmed</span><span class="ar">عن SOITmed</span></i><i class="cl"><span class="en">Clients</span><span class="ar">العملاء</span></i><i><span class="en">Contact · footer</span><span class="ar">التواصل · الـ footer</span></i></div>
+<div class="lk rv" style="--d:3"><div class="hd2"><p class="k"><span class="en">Partners · manufacturers we represent</span><span class="ar">الشركاء · الشركات اللي إحنا وكلاء ليها</span></p><p class="big">24</p></div>
+<p class="q"><span class="en">Title: <b>“Brands we represent”</b></span><span class="ar">العنوان: <b dir="ltr">“Brands we represent”</b></span></p>
+<div class="lgs"><span><img src="img/lg-p-vieworks.png" alt="Vieworks" width="250" height="125"></span><span><img src="img/lg-p-elettronica-pagani.png" alt="Pagani" width="250" height="125"></span><span><img src="img/lg-p-comen.png" alt="Comen" width="250" height="125"></span><span><img src="img/lg-p-technix.png" alt="Technix" width="250" height="125"></span></div>
+<dl>
+<dt><span class="en">Where</span><span class="ar">مكانها</span></dt><dd><span class="en">Near the products, right after the product lines.</span><span class="ar">قريب من المنتجات، بعد الـ Lines على طول.</span></dd>
+<dt><span class="en">Shape</span><span class="ar">شكلها</span></dt><dd><span class="en">Wide 2:1 tiles.</span><span class="ar">كروت عريضة 2:1.</span></dd>
+<dt><span class="en">On click</span><span class="ar">لما يدوس</span></dt><dd><span class="en">Opens that brand’s devices.</span><span class="ar">تفتح أجهزة الشركة دي.</span></dd>
+<dt><span class="en">Its job</span><span class="ar">وظيفتها</span></dt><dd><span class="en">Helps visitors find a device.</span><span class="ar">تساعد الزائر يلاقي الجهاز.</span></dd>
+</dl></div>
+<div class="lk c rv" style="--d:4"><div class="hd2"><p class="k"><span class="en">Clients · hospitals that bought from us</span><span class="ar">العملاء · الجهات اللي اشترت مننا</span></p><p class="big">156</p></div>
+<p class="q"><span class="en">Title: <b>“Trusted by 156 institutions”</b></span><span class="ar">العنوان: <b dir="ltr">“Trusted by 156 institutions”</b></span></p>
+<div class="lgs"><span><img src="img/lg-c-pub31.png" alt="Ministry of Health" width="160" height="160"></span><span><img src="img/lg-c-pub34.png" alt="Egypt Healthcare Authority" width="160" height="160"></span><span><img src="img/lg-c-pub36.png" alt="Helwan University" width="160" height="160"></span><span><img src="img/lg-c-pub30.png" alt="UPA" width="160" height="160"></span></div>
+<dl>
+<dt><span class="en">Where</span><span class="ar">مكانها</span></dt><dd><span class="en">Near the end, before the footer.</span><span class="ar">قرب آخر الصفحة، قبل الـ footer.</span></dd>
+<dt><span class="en">Shape</span><span class="ar">شكلها</span></dt><dd><span class="en">Round seals in square tiles, with public, private and vet tabs.</span><span class="ar">أختام دايرية جوه كروت مربعة، وtabs: حكومي وخاص وبيطري.</span></dd>
+<dt><span class="en">On click</span><span class="ar">لما يدوس</span></dt><dd><span class="en">Shows the name only.</span><span class="ar">يظهر الاسم بس.</span></dd>
+<dt><span class="en">Its job</span><span class="ar">وظيفتها</span></dt><dd><span class="en">Builds trust in SOITmed.</span><span class="ar">تخلّي الزائر يثق في SOITmed.</span></dd>
+</dl></div>
+</div>
+<p class="same rv" style="--d:5"><b><span class="en">Same calm grey style for both,</span><span class="ar">نفس الاستايل الرمادي الهادي للاتنين،</span></b> <span class="en">so the page feels like one design. Place, title, shape and click tell them apart.</span><span class="ar">علشان الصفحة تبان تصميم واحد. والمكان والعنوان والشكل والدوسة هما اللي بيفرّقوا بينهم.</span></p>
+</div>
+</section>
+
+<section class="slide" id="brands">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Manufacturer logos</span><span class="ar">لوجوهات الشركات المصنعة</span></p>
+<h2 class="rv" style="--d:1"><span class="en">From a moving strip to a calm brand wall</span><span class="ar">من شريط بيتحرك لحيطة لوجوهات هادية</span></h2>
+<div class="cmp-wrap">
+<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/brands-after.jpg" alt="Proposed brands section with 12 logo tiles" width="2000" height="1250"><img class="before" src="img/brands-before.jpg" alt="Current hero with a moving strip of logos in white boxes" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current logo strip and proposed brands section"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
+<ul class="notes">
+<li class="rv" style="--d:3"><b><span class="en">Out of the hero</span><span class="ar">برة الهيرو</span></b><span class="en">The hero keeps one message. Logos get their own still section.</span><span class="ar">الهيرو يفضل رسالة واحدة، واللوجوهات ليها سيكشن ثابت لوحدها.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">Wide tiles, all in grey</span><span class="ar">مستطيلات، وكلها رمادي</span></b><span class="en">24 logos look like one family. Colour comes back on hover.</span><span class="ar">الـ24 لوجو شكلهم عيلة واحدة، واللون يرجع لما تقف عليه.</span></li>
+<li class="rv" style="--d:5"><b><span class="en">Click to filter</span><span class="ar">دوس تفلتر</span></b><span class="en">Hover shows country and devices; a click opens the brand’s products.</span><span class="ar">الوقوف يظهر الدولة وعدد الأجهزة، والضغط يفتح منتجات الشركة.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="slide" id="clients">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Client logos</span><span class="ar">لوجوهات العملاء</span></p>
+<h2 class="rv" style="--d:1"><span class="en">From a moving strip to 156 named institutions</span><span class="ar">من شريط بيتحرك لـ156 جهة بأساميها</span></h2>
+<div class="cmp-wrap">
+<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/clients-after.jpg" alt="Proposed clients section with numbers and 12 named clients" width="2000" height="1250"><img class="before" src="img/clients-before.jpg" alt="Current clients section with a moving strip of seals" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed clients section"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
+<ul class="notes">
+<li class="rv" style="--d:3"><b><span class="en">Numbers first</span><span class="ar">الأرقام الأول</span></b><span class="en">90 public, 35 private and 31 vet clients, then tabs for each group.</span><span class="ar">90 حكومي، و35 خاص، و31 بيطري، وبعدها تاب لكل مجموعة.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">Round seals, square tiles</span><span class="ar">أختام دايرية في مربعات</span></b><span class="en">Same grey style as the brands, but circles, so you can tell them apart. The name shows on hover.</span><span class="ar">نفس الستايل الرمادي بتاع الشركات، بس دواير عشان تفرق بينهم. والاسم يظهر لما تقف عليه.</span></li>
+<li class="rv" style="--d:5"><b><span class="en">The full list stays</span><span class="ar">اللستة الكاملة موجودة</span></b><span class="en">“View all clients” opens a searchable list of names.</span><span class="ar">زرار «كل العملاء» يفتح لستة أسامي فيها سيرش.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
 <section class="slide" id="cards">
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">Product cards</span><span class="ar">كروت المنتجات</span></p>
@@ -445,83 +513,6 @@ html[dir=rtl] .pc .n{text-align:right}
 </div>
 </section>
 
-<section class="slide" id="brands">
-<div class="in-wrap">
-<p class="eyebrow rv"><span class="en">Manufacturer logos</span><span class="ar">لوجوهات الشركات المصنعة</span></p>
-<h2 class="rv" style="--d:1"><span class="en">From a moving strip to a calm brand wall</span><span class="ar">من شريط بيتحرك لحيطة لوجوهات هادية</span></h2>
-<div class="cmp-wrap">
-<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/brands-after.jpg" alt="Proposed brands section with 12 logo tiles" width="2000" height="1250"><img class="before" src="img/brands-before.jpg" alt="Current hero with a moving strip of logos in white boxes" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current logo strip and proposed brands section"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
-<ul class="notes">
-<li class="rv" style="--d:3"><b><span class="en">Out of the hero</span><span class="ar">برة الهيرو</span></b><span class="en">The hero keeps one message. Logos get their own still section.</span><span class="ar">الهيرو يفضل رسالة واحدة، واللوجوهات ليها سيكشن ثابت لوحدها.</span></li>
-<li class="rv" style="--d:4"><b><span class="en">Wide tiles, all in grey</span><span class="ar">مستطيلات، وكلها رمادي</span></b><span class="en">24 logos look like one family. Colour comes back on hover.</span><span class="ar">الـ24 لوجو شكلهم عيلة واحدة، واللون يرجع لما تقف عليه.</span></li>
-<li class="rv" style="--d:5"><b><span class="en">Click to filter</span><span class="ar">دوس تفلتر</span></b><span class="en">Hover shows country and devices; a click opens the brand’s products.</span><span class="ar">الوقوف يظهر الدولة وعدد الأجهزة، والضغط يفتح منتجات الشركة.</span></li>
-</ul>
-</div>
-</div>
-</section>
-
-<section class="slide" id="clients">
-<div class="in-wrap">
-<p class="eyebrow rv"><span class="en">Client logos</span><span class="ar">لوجوهات العملاء</span></p>
-<h2 class="rv" style="--d:1"><span class="en">From a moving strip to 156 named institutions</span><span class="ar">من شريط بيتحرك لـ156 جهة بأساميها</span></h2>
-<div class="cmp-wrap">
-<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/clients-after.jpg" alt="Proposed clients section with numbers and 12 named clients" width="2000" height="1250"><img class="before" src="img/clients-before.jpg" alt="Current clients section with a moving strip of seals" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed clients section"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
-<ul class="notes">
-<li class="rv" style="--d:3"><b><span class="en">Numbers first</span><span class="ar">الأرقام الأول</span></b><span class="en">90 public, 35 private and 31 vet clients, then tabs for each group.</span><span class="ar">90 حكومي، و35 خاص، و31 بيطري، وبعدها تاب لكل مجموعة.</span></li>
-<li class="rv" style="--d:4"><b><span class="en">Round seals, square tiles</span><span class="ar">أختام دايرية في مربعات</span></b><span class="en">Same grey style as the brands, but circles, so you can tell them apart. The name shows on hover.</span><span class="ar">نفس الستايل الرمادي بتاع الشركات، بس دواير عشان تفرق بينهم. والاسم يظهر لما تقف عليه.</span></li>
-<li class="rv" style="--d:5"><b><span class="en">The full list stays</span><span class="ar">اللستة الكاملة موجودة</span></b><span class="en">“View all clients” opens a searchable list of names.</span><span class="ar">زرار «كل العملاء» يفتح لستة أسامي فيها سيرش.</span></li>
-</ul>
-</div>
-</div>
-</section>
-
-<section class="slide" id="logo-types">
-<div class="in-wrap">
-<p class="eyebrow rv"><span class="en">Partners and clients</span><span class="ar">الشركاء والعملاء</span></p>
-<h2 class="rv" style="--d:1"><span class="en">Two kinds of logos, two different jobs</span><span class="ar">نوعين لوجوهات، وكل نوع ليه وظيفة</span></h2>
-<div class="lt">
-<div class="pm rv" style="--d:2" aria-hidden="true"><p class="th"><span class="en">Home page, top to bottom</span><span class="ar">الصفحة الرئيسية من فوق لتحت</span></p>
-<i class="hero">Hero</i><i>Product lines</i><i class="pa"><span class="en">Partners</span><span class="ar">الشركاء</span></i><i><span class="en">Featured products</span><span class="ar">منتجات مميزة</span></i><i><span class="en">About SOITmed</span><span class="ar">عن SOITmed</span></i><i class="cl"><span class="en">Clients</span><span class="ar">العملاء</span></i><i><span class="en">Contact · footer</span><span class="ar">التواصل · الـ footer</span></i></div>
-<div class="lk rv" style="--d:3"><div class="hd2"><p class="k"><span class="en">Partners · manufacturers we represent</span><span class="ar">الشركاء · الشركات اللي إحنا وكلاء ليها</span></p><p class="big">24</p></div>
-<p class="q"><span class="en">Title: <b>“Brands we represent”</b></span><span class="ar">العنوان: <b dir="ltr">“Brands we represent”</b></span></p>
-<div class="lgs"><span><img src="img/lg-p-vieworks.png" alt="Vieworks" width="250" height="125"></span><span><img src="img/lg-p-elettronica-pagani.png" alt="Pagani" width="250" height="125"></span><span><img src="img/lg-p-comen.png" alt="Comen" width="250" height="125"></span><span><img src="img/lg-p-technix.png" alt="Technix" width="250" height="125"></span></div>
-<dl>
-<dt><span class="en">Where</span><span class="ar">مكانها</span></dt><dd><span class="en">Near the products, right after the product lines.</span><span class="ar">قريب من المنتجات، بعد الـ Lines على طول.</span></dd>
-<dt><span class="en">Shape</span><span class="ar">شكلها</span></dt><dd><span class="en">Wide 2:1 tiles.</span><span class="ar">كروت عريضة 2:1.</span></dd>
-<dt><span class="en">On click</span><span class="ar">لما يدوس</span></dt><dd><span class="en">Opens that brand’s devices.</span><span class="ar">تفتح أجهزة الشركة دي.</span></dd>
-<dt><span class="en">Its job</span><span class="ar">وظيفتها</span></dt><dd><span class="en">Helps visitors find a device.</span><span class="ar">تساعد الزائر يلاقي الجهاز.</span></dd>
-</dl></div>
-<div class="lk c rv" style="--d:4"><div class="hd2"><p class="k"><span class="en">Clients · hospitals that bought from us</span><span class="ar">العملاء · الجهات اللي اشترت مننا</span></p><p class="big">156</p></div>
-<p class="q"><span class="en">Title: <b>“Trusted by 156 institutions”</b></span><span class="ar">العنوان: <b dir="ltr">“Trusted by 156 institutions”</b></span></p>
-<div class="lgs"><span><img src="img/lg-c-pub31.png" alt="Ministry of Health" width="160" height="160"></span><span><img src="img/lg-c-pub34.png" alt="Egypt Healthcare Authority" width="160" height="160"></span><span><img src="img/lg-c-pub36.png" alt="Helwan University" width="160" height="160"></span><span><img src="img/lg-c-pub30.png" alt="UPA" width="160" height="160"></span></div>
-<dl>
-<dt><span class="en">Where</span><span class="ar">مكانها</span></dt><dd><span class="en">Near the end, before the footer.</span><span class="ar">قرب آخر الصفحة، قبل الـ footer.</span></dd>
-<dt><span class="en">Shape</span><span class="ar">شكلها</span></dt><dd><span class="en">Round seals in square tiles, with public, private and vet tabs.</span><span class="ar">أختام دايرية جوه كروت مربعة، وtabs: حكومي وخاص وبيطري.</span></dd>
-<dt><span class="en">On click</span><span class="ar">لما يدوس</span></dt><dd><span class="en">Shows the name only.</span><span class="ar">يظهر الاسم بس.</span></dd>
-<dt><span class="en">Its job</span><span class="ar">وظيفتها</span></dt><dd><span class="en">Builds trust in SOITmed.</span><span class="ar">تخلّي الزائر يثق في SOITmed.</span></dd>
-</dl></div>
-</div>
-<p class="same rv" style="--d:5"><b><span class="en">Same calm grey style for both,</span><span class="ar">نفس الاستايل الرمادي الهادي للاتنين،</span></b> <span class="en">so the page feels like one design. Place, title, shape and click tell them apart.</span><span class="ar">علشان الصفحة تبان تصميم واحد. والمكان والعنوان والشكل والدوسة هما اللي بيفرّقوا بينهم.</span></p>
-</div>
-</section>
-<section class="slide" id="sizes">
-<div class="in-wrap">
-<p class="eyebrow rv"><span class="en">Image guide</span><span class="ar">دليل الصور</span></p>
-<h2 class="rv" style="--d:1"><span class="en">Seven fixed sizes for every image</span><span class="ar">7 مقاسات ثابتة لكل الصور</span></h2>
-<p class="lede rv" style="--d:2"><span class="en">The designer exports every image at one of these sizes. No text inside images, one background for products.</span><span class="ar">الديزاينر يطلع كل صورة على مقاس من دول. مفيش كلام جوه الصور، وخلفية واحدة للمنتجات.</span></p>
-<div class="sizes">
-<div class="sz" style="--d:1"><div class="box" style="aspect-ratio:12/5"><span>12:5</span></div><h3><span class="en">Hero, desktop</span><span class="ar">الهيرو، ديسكتوب</span></h3><p>1920 × 800</p></div>
-<div class="sz" style="--d:2"><div class="box" style="aspect-ratio:3/4"><span>3:4</span></div><h3><span class="en">Hero, mobile</span><span class="ar">الهيرو، موبايل</span></h3><p>750 × 1000</p></div>
-<div class="sz" style="--d:3"><div class="box" style="aspect-ratio:4/3"><span>4:3</span></div><h3><span class="en">Line and category</span><span class="ar">الـ Line والقسم</span></h3><p>800 × 600</p></div>
-<div class="sz" style="--d:4"><div class="box" style="aspect-ratio:1"><span>1:1</span></div><h3><span class="en">Product</span><span class="ar">المنتج</span></h3><p>1200 × 1200</p></div>
-<div class="sz" style="--d:5"><div class="box" style="aspect-ratio:1"><span>1:1</span></div><h3><span class="en">Product details</span><span class="ar">تفاصيل المنتج</span></h3><p>1200 × 1200</p></div>
-<div class="sz" style="--d:6"><div class="box" style="aspect-ratio:2/1"><span>2:1</span></div><h3><span class="en">Brand logo</span><span class="ar">لوجو الشركة</span></h3><p>400 × 200</p></div>
-<div class="sz" style="--d:7"><div class="box" style="aspect-ratio:1;border-radius:50%"><span>1:1</span></div><h3><span class="en">Client logo</span><span class="ar">لوجو العميل</span></h3><p>480 × 480</p></div>
-</div>
-<a class="cta rv" style="--d:8" href="https://claude.ai/artifact/GBHuEE1kPFUDQbVUEpQxoT" target="_blank" rel="noopener"><span class="en">Open the full image guide</span><span class="ar">افتح دليل الصور كامل</span></a>
-</div>
-</section>
-
 <section class="slide" id="scope">
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">Scope of work</span><span class="ar">حجم الشغل</span> <span class="gtag"><span class="en">Graphic work, not UI/UX · included</span><span class="ar">شغل جرافيك مش UI/UX · وداخل في الشغل</span></span></p>
@@ -544,6 +535,55 @@ html[dir=rtl] .pc .n{text-align:right}
 </div>
 </section>
 
+<section class="slide" id="sizes">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Image guide</span><span class="ar">دليل الصور</span></p>
+<h2 class="rv" style="--d:1"><span class="en">Seven fixed sizes for every image</span><span class="ar">7 مقاسات ثابتة لكل الصور</span></h2>
+<p class="lede rv" style="--d:2"><span class="en">The designer exports every image at one of these sizes. No text inside images, one background for products.</span><span class="ar">الديزاينر يطلع كل صورة على مقاس من دول. مفيش كلام جوه الصور، وخلفية واحدة للمنتجات.</span></p>
+<div class="sizes">
+<div class="sz" style="--d:1"><div class="box" style="aspect-ratio:12/5"><span>12:5</span></div><h3><span class="en">Hero, desktop</span><span class="ar">الهيرو، ديسكتوب</span></h3><p>1920 × 800</p></div>
+<div class="sz" style="--d:2"><div class="box" style="aspect-ratio:3/4"><span>3:4</span></div><h3><span class="en">Hero, mobile</span><span class="ar">الهيرو، موبايل</span></h3><p>750 × 1000</p></div>
+<div class="sz" style="--d:3"><div class="box" style="aspect-ratio:4/3"><span>4:3</span></div><h3><span class="en">Line and category</span><span class="ar">الـ Line والقسم</span></h3><p>800 × 600</p></div>
+<div class="sz" style="--d:4"><div class="box" style="aspect-ratio:1"><span>1:1</span></div><h3><span class="en">Product</span><span class="ar">المنتج</span></h3><p>1200 × 1200</p></div>
+<div class="sz" style="--d:5"><div class="box" style="aspect-ratio:1"><span>1:1</span></div><h3><span class="en">Product details</span><span class="ar">تفاصيل المنتج</span></h3><p>1200 × 1200</p></div>
+<div class="sz" style="--d:6"><div class="box" style="aspect-ratio:2/1"><span>2:1</span></div><h3><span class="en">Brand logo</span><span class="ar">لوجو الشركة</span></h3><p>400 × 200</p></div>
+<div class="sz" style="--d:7"><div class="box" style="aspect-ratio:1;border-radius:50%"><span>1:1</span></div><h3><span class="en">Client logo</span><span class="ar">لوجو العميل</span></h3><p>480 × 480</p></div>
+</div>
+<a class="cta rv" style="--d:8" href="guide/index.html" target="_blank" rel="noopener"><span class="en">Open the full image guide</span><span class="ar">افتح دليل الصور كامل</span></a>
+</div>
+</section>
+
+<section class="slide" id="fixes">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Usability</span><span class="ar">تجربة الاستخدام</span></p>
+<h2 class="rv" style="--d:1"><span class="en">Small fixes that build trust</span><span class="ar">تصليحات صغيرة بتبني الثقة</span></h2>
+<div class="fixes">
+<div class="fx rv" style="--d:2"><span class="was"><span class="en">Clients and conferences counters show 0</span><span class="ar">عداد العملاء والمؤتمرات واقف على صفر</span></span><span class="arrow">→</span><span class="now"><span class="en">Fix the counter or show the real numbers</span><span class="ar">نصلح العداد أو نحط الأرقام الحقيقية</span></span></div>
+<div class="fx rv" style="--d:3"><span class="was"><span class="en">92 products on one long page</span><span class="ar">92 منتج في صفحة واحدة طويلة</span></span><span class="arrow">→</span><span class="now"><span class="en">Pages or a “Show more” button</span><span class="ar">تقسيم صفحات أو زرار عرض المزيد</span></span></div>
+<div class="fx rv" style="--d:4"><span class="was"><span class="en">“C-Arm” is the name of 9 products</span><span class="ar">اسم C-Arm متكرر على 9 منتجات</span></span><span class="arrow">→</span><span class="now"><span class="en">The model becomes the title</span><span class="ar">الموديل يبقى العنوان</span></span></div>
+<div class="fx rv" style="--d:5"><span class="was"><span class="en">One product image doesn’t load</span><span class="ar">صورة منتج مش بتفتح</span></span><span class="arrow">→</span><span class="now"><span class="en">Review missing and broken images</span><span class="ar">مراجعة الصور الناقصة والبايظة</span></span></div>
+<div class="fx rv" style="--d:6"><span class="was"><span class="en">Typos such as “Physio Tthecar”</span><span class="ar">أخطاء كتابة زي Physio Tthecar</span></span><span class="arrow">→</span><span class="now"><span class="en">Proofread all product names</span><span class="ar">مراجعة كل أسماء المنتجات</span></span></div>
+<div class="fx rv" style="--d:7"><span class="was"><span class="en">Countries typed differently: italy, CHINA</span><span class="ar">الدول مكتوبة بأشكال مختلفة: italy و CHINA</span></span><span class="arrow">→</span><span class="now"><span class="en">Pick the country from a fixed list</span><span class="ar">اختيار الدولة من لستة ثابتة</span></span></div>
+</div>
+</div>
+</section>
+
+<section class="slide" id="next-steps">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">How we work</span><span class="ar">طريقة الشغل</span></p>
+<h2 class="rv" style="--d:1"><span class="en">From design to launch</span><span class="ar">من التصميم لحد ما الموقع يترفع</span></h2>
+<div class="tl">
+<div class="tl-line" aria-hidden="true"></div>
+<div class="tl-i  rv" style="--d:2"><span class="tl-dot">1</span><h3><span class="en">Design</span><span class="ar">التصميم</span></h3><p><span class="en">UI/UX for every page, and the image design next to it.</span><span class="ar">الـ UI/UX لكل الصفحات، وتصميم الصور ماشي جنبه.</span></p><span class="who d"><span class="en">Designer</span><span class="ar">الديزاينر</span></span></div>
+<div class="tl-i  rv" style="--d:3"><span class="tl-dot">2</span><h3><span class="en">Front-end</span><span class="ar">الـ Front-end</span></h3><p><span class="en">The designer codes the design inside your current site code.</span><span class="ar">الديزاينر يكتب التصميم كود جوه كود الموقع الحالي بتاعكم.</span></p><span class="who d"><span class="en">Designer</span><span class="ar">الديزاينر</span></span></div>
+<div class="tl-i ok rv" style="--d:4"><span class="tl-dot"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3><span class="en">Review and revisions</span><span class="ar">المراجعة والتعديلات</span></h3><p><span class="en">You review the full site on a preview link. Any change you ask for, we make.</span><span class="ar">حضرتكم تراجعوا الموقع كامل على لينك تجريبي، ولو فيه تعديل بنعدّله.</span></p><span class="who c"><span class="en">You</span><span class="ar">حضرتكم</span></span></div>
+<div class="tl-i  rv" style="--d:5"><span class="tl-dot">3</span><h3><span class="en">Integration</span><span class="ar">الترابيط</span></h3><p><span class="en">Eng. Ahmed connects the rest: data, API and dashboard.</span><span class="ar">م. أحمد يكمّل الباقي: الداتا والـ API والـ dashboard.</span></p><span class="who c"><span class="en">Eng. Ahmed · your team</span><span class="ar">م. أحمد · فريقكم</span></span></div>
+<div class="tl-i go rv" style="--d:6"><span class="tl-dot">4</span><h3><span class="en">Launch</span><span class="ar">النشر</span></h3><p><span class="en">Your team publishes the new site.</span><span class="ar">فريقكم يرفع الموقع الجديد.</span></p><span class="who c"><span class="en">Your team</span><span class="ar">فريقكم</span></span></div>
+</div>
+<div class="why rv" style="--d:7"><b><span class="en">Why the designer writes the front-end</span><span class="ar">ليه الديزاينر هو اللي بيكتب الـ Front-end</span></b><span class="en">The developer gets ready code, not a design to rebuild. It ships faster and looks exactly like the design. Nothing moves on before you review it.</span><span class="ar">المطوّر بيستلم كود جاهز، مش تصميم يبنيه من الأول. فالشغل بيخلص أسرع، وبيطلع زي التصميم بالظبط. ومفيش حاجة بتتسلّم قبل ما حضرتكم تراجعوها.</span></div>
+</div>
+</section>
+
 <section class="slide" id="price">
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">Investment</span><span class="ar">التكلفة</span></p>
@@ -559,7 +599,7 @@ html[dir=rtl] .pc .n{text-align:right}
 </ul>
 <p class="grp"><span class="en">Front-end code</span><span class="ar">كود الـ Front-end</span></p>
 <ul>
-<li><span><span class="en">The approved design written as code inside your current site, ready for Eng. Ahmed to connect.</span><span class="ar">التصميم اللي اتوافق عليه مكتوب كود جوه موقعكم الحالي، جاهز إن م. أحمد يربطه.</span></span></li>
+<li><span><span class="en">The design written as code inside your current site, ready for your team (Eng. Ahmed) to connect.</span><span class="ar">التصميم مكتوب كود جوه موقعكم الحالي، جاهز إن فريقكم (م. أحمد) يربطه.</span></span></li>
 </ul>
 <p class="grp"><span class="en">Image design · graphic work, separate from UI/UX</span><span class="ar">تصميم الصور · شغل جرافيك منفصل عن الـ UI/UX</span></p>
 <ul>
@@ -572,36 +612,13 @@ html[dir=rtl] .pc .n{text-align:right}
 </div>
 </div>
 </section>
-<section class="slide" id="fixes">
-<div class="in-wrap">
-<p class="eyebrow rv"><span class="en">Usability</span><span class="ar">تجربة الاستخدام</span></p>
-<h2 class="rv" style="--d:1"><span class="en">Small fixes that build trust</span><span class="ar">تصليحات صغيرة بتبني الثقة</span></h2>
-<div class="fixes">
-<div class="fx rv" style="--d:2"><span class="was"><span class="en">Clients and conferences counters show 0</span><span class="ar">عداد العملاء والمؤتمرات واقف على صفر</span></span><span class="arrow">→</span><span class="now"><span class="en">Fix the counter or show the real numbers</span><span class="ar">نصلح العداد أو نحط الأرقام الحقيقية</span></span></div>
-<div class="fx rv" style="--d:3"><span class="was"><span class="en">92 products on one long page</span><span class="ar">92 منتج في صفحة واحدة طويلة</span></span><span class="arrow">→</span><span class="now"><span class="en">Pages or a “Show more” button</span><span class="ar">تقسيم صفحات أو زرار عرض المزيد</span></span></div>
-<div class="fx rv" style="--d:4"><span class="was"><span class="en">“C-Arm” is the name of 9 products</span><span class="ar">اسم C-Arm متكرر على 9 منتجات</span></span><span class="arrow">→</span><span class="now"><span class="en">The model becomes the title</span><span class="ar">الموديل يبقى العنوان</span></span></div>
-<div class="fx rv" style="--d:5"><span class="was"><span class="en">One product image doesn’t load</span><span class="ar">صورة منتج مش بتفتح</span></span><span class="arrow">→</span><span class="now"><span class="en">Review missing and broken images</span><span class="ar">مراجعة الصور الناقصة والبايظة</span></span></div>
-<div class="fx rv" style="--d:6"><span class="was"><span class="en">Typos such as “Physio Tthecar”</span><span class="ar">أخطاء كتابة زي Physio Tthecar</span></span><span class="arrow">→</span><span class="now"><span class="en">Proofread all product names</span><span class="ar">مراجعة كل أسماء المنتجات</span></span></div>
-<div class="fx rv" style="--d:7"><span class="was"><span class="en">Images uploaded at any size</span><span class="ar">الصور بتترفع بأي مقاس</span></span><span class="arrow">→</span><span class="now"><span class="en">Fixed-ratio crop when uploading</span><span class="ar">قص بنسبة ثابتة وقت الرفع</span></span></div>
-<div class="fx rv" style="--d:8"><span class="was"><span class="en">Countries typed differently: italy, CHINA</span><span class="ar">الدول مكتوبة بأشكال مختلفة: italy و CHINA</span></span><span class="arrow">→</span><span class="now"><span class="en">Pick the country from a fixed list</span><span class="ar">اختيار الدولة من لستة ثابتة</span></span></div>
-</div>
-</div>
-</section>
 
-<section class="slide" id="next-steps">
-<div class="in-wrap">
-<p class="eyebrow rv"><span class="en">How we work</span><span class="ar">طريقة الشغل</span></p>
-<h2 class="rv" style="--d:1"><span class="en">From design to launch</span><span class="ar">من التصميم لحد ما الموقع يترفع</span></h2>
-<div class="tl">
-<div class="tl-line" aria-hidden="true"></div>
-<div class="tl-i  rv" style="--d:2"><span class="tl-dot">1</span><h3><span class="en">Design</span><span class="ar">التصميم</span></h3><p><span class="en">UI/UX for every page, and the image design next to it.</span><span class="ar">الـ UI/UX لكل الصفحات، وتصميم الصور ماشي جنبه.</span></p><span class="who d"><span class="en">Designer</span><span class="ar">الديزاينر</span></span></div>
-<div class="tl-i ok rv" style="--d:3"><span class="tl-dot"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3><span class="en">Approval 1</span><span class="ar">الموافقة الأولى</span></h3><p><span class="en">You approve the design before any code.</span><span class="ar">حضرتكم توافقوا على التصميم قبل أي كود.</span></p><span class="who c"><span class="en">You</span><span class="ar">حضرتكم</span></span></div>
-<div class="tl-i  rv" style="--d:4"><span class="tl-dot">2</span><h3><span class="en">Front-end</span><span class="ar">الـ Front-end</span></h3><p><span class="en">The designer codes the approved design inside your current site code.</span><span class="ar">الديزاينر يكتب التصميم كود جوه كود الموقع الحالي بتاعكم.</span></p><span class="who d"><span class="en">Designer</span><span class="ar">الديزاينر</span></span></div>
-<div class="tl-i  rv" style="--d:5"><span class="tl-dot">3</span><h3><span class="en">Integration</span><span class="ar">الترابيط</span></h3><p><span class="en">Eng. Ahmed connects the rest: data, API and dashboard.</span><span class="ar">م. أحمد يكمّل الباقي: الداتا والـ API والـ dashboard.</span></p><span class="who e"><span class="en">Eng. Ahmed</span><span class="ar">م. أحمد</span></span></div>
-<div class="tl-i ok rv" style="--d:6"><span class="tl-dot"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3><span class="en">Approval 2</span><span class="ar">الموافقة التانية</span></h3><p><span class="en">You review the full site on a preview link, before anyone sees it.</span><span class="ar">حضرتكم تراجعوا الموقع كامل على لينك تجريبي، قبل ما حد يشوفه.</span></p><span class="who c"><span class="en">You</span><span class="ar">حضرتكم</span></span></div>
-<div class="tl-i go rv" style="--d:7"><span class="tl-dot">4</span><h3><span class="en">Launch</span><span class="ar">النشر</span></h3><p><span class="en">Your team publishes the new site.</span><span class="ar">فريقكم يرفع الموقع الجديد.</span></p><span class="who c"><span class="en">Your team</span><span class="ar">فريقكم</span></span></div>
-</div>
-<div class="why rv" style="--d:8"><b><span class="en">Why the designer writes the front-end</span><span class="ar">ليه الديزاينر هو اللي بيكتب الـ Front-end</span></b><span class="en">The developer gets ready code, not a design to rebuild. It ships faster and looks exactly like the approved design. Nothing goes live before your second approval.</span><span class="ar">المطوّر بيستلم كود جاهز، مش تصميم يبنيه من الأول. فالشغل بيخلص أسرع، وبيطلع زي التصميم اللي اتوافق عليه بالظبط. ومفيش حاجة بتترفع قبل موافقتكم التانية.</span></div>
+<section class="slide" id="needs">
+<div class="in-wrap need">
+<p class="eyebrow rv"><span class="en">Next step</span><span class="ar">الخطوة الجاية</span></p>
+<h2 class="rv" style="--d:1"><span class="en">All we need from you: the names</span><span class="ar">كل اللي محتاجينه منكم: الأسامي</span></h2>
+<p class="lede rv" style="--d:2"><span class="en">The lines, categories and devices, in any form, even a written message. We take it from there.</span><span class="ar">الـ Lines والأقسام والأجهزة، بأي شكل، ولو حتى رسالة مكتوبة. والباقي علينا.</span></p>
+<div class="chips rv" style="--d:3"><span><span class="en">Lines</span><span class="ar">الـ Lines</span></span><i aria-hidden="true">›</i><span><span class="en">Categories</span><span class="ar">الأقسام</span></span><i aria-hidden="true">›</i><span><span class="en">Types</span><span class="ar">الأنواع</span></span><i aria-hidden="true">›</i><span><span class="en">Devices</span><span class="ar">الأجهزة</span></span></div>
 </div>
 </section>
 
