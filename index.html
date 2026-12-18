@@ -302,6 +302,61 @@ html[dir=rtl] .pc .n{text-align:right}
 .step .n{font:700 44px 'Titillium Web',sans-serif;line-height:1;margin-bottom:16px;color:#fff}
 .step h3{font-size:24px;margin-bottom:8px;color:#fff}
 .step p{color:#DCE6FA;font-size:16px}
+/* phones */
+.ctx{color:var(--blue);text-transform:none;letter-spacing:0}
+.tap{display:none}
+@media(max-width:900px){
+.deck{scroll-snap-type:y proximity}
+.slide{padding:76px 18px 40px;align-items:flex-start}
+h2{margin-bottom:10px}
+/* tree: nested drill-down */
+.tap{display:block;font-size:13px;color:var(--soft);margin:2px 0 10px}
+.tw{row-gap:14px}
+#c1{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#c1>.th{grid-column:1/-1}
+#c1 .nd{padding:8px 12px}
+#c2,#c3{position:relative;margin-inline-start:12px;padding-inline-start:16px;border-inline-start:2px solid var(--btn)}
+#c2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+#c2>.th,#c2 .nd.empty{grid-column:1/-1}
+#c2 .nd{padding:8px 12px}
+#c2 .nm{font-size:15px}
+#c3{margin-inline-start:40px;flex-direction:row;flex-wrap:wrap;align-items:center}
+#c3>.th{flex-basis:100%}
+#c3 .nd{width:auto;padding:6px 12px}
+#c3 .nd .r{gap:8px}
+#c3 .nd.empty{width:100%}
+#c2::before,#c3::before{content:"";position:absolute;inset-inline-start:-8px;top:-10px;width:14px;height:14px;border-radius:50%;background:var(--btn);box-shadow:0 0 0 4px var(--bg2)}
+.nd .nm{font-size:16px}
+.np{font-size:13px}
+/* agenda: rows */
+.four{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}
+.item img{height:100%;aspect-ratio:auto;min-height:88px}
+.item div{padding:12px 14px}
+.item h3{font-size:18px;margin-bottom:2px}
+.item p{font-size:14px}
+.after{font-size:14px;margin-top:14px}
+/* timeline: vertical */
+.tl{grid-template-columns:minmax(0,1fr);row-gap:0;margin-top:18px}
+.tl-i{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:start;padding:0 0 18px;position:relative}
+.tl-i::before{content:"";position:absolute;inset-inline-start:21px;top:44px;bottom:0;width:3px;background:linear-gradient(var(--btn),#2FB592);opacity:.7}
+.tl-i:last-of-type::before{display:none}
+.tl-dot{grid-row:1/span 3;margin:0}
+.tl-i h3,.tl-i p,.tl-i .who{grid-column:2}
+.tl-i h3{font-size:18px;padding-top:9px}
+.tl-i .who{justify-self:start;margin-top:4px}
+.tl-i.ok{padding:10px 12px 14px;margin:0 -12px 18px;border-radius:14px}
+.tl-i.ok::before{display:none}
+.tl-i.ok .tl-dot{margin:0}
+.why{margin-top:6px;font-size:14px}
+/* small things */
+.cmp-wrap{gap:14px}
+.notes li{padding:12px 14px;font-size:14px}
+.need{padding-top:12vh}
+.chips{flex-direction:column;gap:6px;margin-top:24px}
+.chips>span{padding:10px 22px;font-size:16px;min-width:180px;text-align:center}
+.chips i{transform:rotate(90deg)}html[dir=rtl] .chips i{transform:rotate(90deg)}
+}
 </style>
 </head>
 <body>
@@ -386,11 +441,12 @@ html[dir=rtl] .pc .n{text-align:right}
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">Product structure</span><span class="ar">تقسيمة المنتجات</span> <span class="draft"><span class="en">Draft from the live site · to confirm with your list</span><span class="ar">مبدئي من بيانات الموقع · هيتأكد من لستتكم</span></span></p>
 <h2 class="rv" style="--d:1"><span class="en">Line, then category, then type</span><span class="ar">Line، وبعدين قسم، وبعدين نوع</span></h2>
+<p class="tap rv" style="--d:2"><span class="en">Tap a line, then a category, to see what is inside.</span><span class="ar">دوس على أي Line، وبعدين على قسم، علشان تشوف اللي جواه.</span></p>
 <div class="tw rv" style="--d:2" id="tree">
 <svg aria-hidden="true"><g id="g1"></g><g id="g2"></g></svg>
 <div class="tcol" id="c1"><p class="th"><span class="en">Lines</span><span class="ar">الـ Lines</span></p></div>
-<div class="tcol" id="c2"><p class="th"><span class="en">Categories</span><span class="ar">الأقسام</span></p></div>
-<div class="tcol" id="c3"><p class="th"><span class="en">Types</span><span class="ar">الأنواع</span></p></div>
+<div class="tcol" id="c2"><p class="th"><span class="en">Categories</span><span class="ar">الأقسام</span><span class="ctx" id="x2"></span></p></div>
+<div class="tcol" id="c3"><p class="th"><span class="en">Types</span><span class="ar">الأنواع</span><span class="ctx" id="x3"></span></p></div>
 </div>
 <p class="np rv" style="--d:3"><b><span class="en">Not placed yet · 10</span><span class="ar">لسه ملهمش مكان · 10</span></b> &nbsp;<span class="en">Hematology 3, infusion pumps, ECG, surgical light and veterinary devices.</span><span class="ar">Hematology 3، وإنفيوجن بامب، ورسم قلب، ولمبة عمليات، وأجهزة بيطري.</span></p>
 <div class="plan">
@@ -738,6 +794,7 @@ html[dir=rtl] .pc .n{text-align:right}
     selC = ci;
     catNodes().forEach((n, k) => n.classList.toggle('sel', k === ci));
     const cat = TREE[selL].cats[ci];
+    document.getElementById('x3').textContent = ' · ' + cat.n;
     const leaves = cat.t.length ? setCol(2, cat.t.map((t, k) => nodeHTML({ n: t[0], c: t[1] }, k, true)).join('')) : setCol(2, emptyHTML('Types come from your list', 'الأنواع هتيجي من لستتكم'));
     link(1, catNodes()[ci], leaves, anim);
   };
@@ -745,6 +802,7 @@ html[dir=rtl] .pc .n{text-align:right}
     selL = li; selC = -1; clearTimeout(treeTimer);
     lineNodes().forEach((n, k) => n.classList.toggle('sel', k === li));
     const line = TREE[li];
+    document.getElementById('x2').textContent = ' · ' + line.n; document.getElementById('x3').textContent = '';
     const nodes = line.cats.length ? setCol(1, line.cats.map((c, k) => nodeHTML(c, k)).join('')) : setCol(1, emptyHTML('No products on the site yet', 'لسه مفيش منتجات على الموقع'));
     setCol(2, ''); gs[1].innerHTML = '';
     nodes.forEach((n, k) => { if (!n.classList.contains('empty')) n.addEventListener('click', () => pickCat(k)); });
