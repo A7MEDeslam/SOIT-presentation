@@ -158,6 +158,38 @@ html[dir=rtl] .sc ul{padding:0 18px 0 0}
 .total .n{font:700 clamp(30px,3.2vw,42px)/1 'Titillium Web',sans-serif;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .total p{font-size:15px;color:#DCE6FA;max-width:52ch}
 @media(max-width:900px){.scope{grid-template-columns:minmax(0,1fr)}.sc.big{grid-row:auto}}
+.tw{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);column-gap:76px;margin-top:14px}
+.tw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tw path{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;opacity:.75}
+.tcol{display:flex;flex-direction:column;gap:8px}
+.tcol>.th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+html[lang=ar] .tcol>.th{letter-spacing:0;text-transform:none}
+.nd{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;transition:background .25s,border-color .25s}
+.nd:hover{border-color:var(--blue)}
+.nd.leaf{cursor:default}.nd.leaf:hover{border-color:var(--line)}
+.nd .r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nd .nm{font:700 17px/1.2 'Titillium Web',Inter,sans-serif}
+.nd small{display:block;font-size:12px;color:var(--soft);margin-top:1px;line-height:1.35}
+.nd.sel{background:var(--btn);border-color:var(--btn)}
+.nd.sel small{color:#DCE6FA}
+.bdg{min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--btn);color:#fff;font:700 12px/26px Inter,sans-serif;text-align:center;direction:ltr;flex:none}
+.bdg.g{background:var(--line);color:var(--soft);font-family:Inter,'Noto Sans Arabic',sans-serif}
+.nd.sel .bdg{background:#fff;color:var(--btn)}
+.nd.empty{background:none;border-style:dashed;color:var(--soft);font-size:14px;cursor:default}
+.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0) * 70ms + 120ms)}
+@keyframes pop{from{opacity:0;transform:translateX(calc(var(--sx,1) * -14px))}to{opacity:1;transform:none}}
+html[dir=rtl] .pop{--sx:-1}
+.np{border:1px dashed var(--line);border-radius:14px;padding:8px 16px;font-size:14px;color:var(--soft);margin-top:14px}
+.np b{color:var(--amber);font-weight:600}
+.draft{display:inline-block;font-size:12px;font-weight:600;color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 10px;margin-inline-start:10px;vertical-align:1px}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;padding-inline-end:90px}
+.plan div{border-top:3px solid var(--btn);padding:8px 2px 0}
+.plan h4{display:flex;gap:8px;align-items:baseline;font-size:15px;color:var(--ink);margin:0 0 2px}
+.plan h4 i{font:700 18px/1 'Titillium Web',sans-serif;font-style:normal;color:var(--blue)}
+.plan p{font-size:13px;color:var(--soft);line-height:1.45}
+@media(max-height:780px){.plan p{display:none}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+@media(max-width:900px){.tw{grid-template-columns:minmax(0,1fr);row-gap:18px}.tw svg{display:none}.plan{grid-template-columns:minmax(0,1fr);padding-inline-end:0}.plan p{display:block}}
 .price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:24px;align-items:stretch}
 .pc{background:var(--btn);border-radius:20px;padding:26px 28px;color:#fff;display:flex;flex-direction:column;gap:6px}
 .pc .k{font-size:14px;font-weight:600;color:#DCE6FA}
@@ -196,7 +228,7 @@ html[dir=rtl] .pc .n{text-align:right}
 
 <header class="bar">
 <img src="img/logo.jpg" alt="SOITmed Medical Equipment" width="125" height="40">
-<div class="right"><span class="count" id="count">1 / 15</span><button class="lang" id="lang" type="button"><span class="en">عربي</span><span class="ar">English</span></button></div>
+<div class="right"><span class="count" id="count">1 / 16</span><button class="lang" id="lang" type="button"><span class="en">عربي</span><span class="ar">English</span></button></div>
 </header>
 <nav class="dots" id="dots" aria-label="Slides"></nav>
 <div class="nav"><button id="prev" type="button" aria-label="Previous slide">&#8592;</button><button id="next" type="button" aria-label="Next slide">&#8594;</button></div>
@@ -221,7 +253,7 @@ html[dir=rtl] .pc .n{text-align:right}
 <h2 class="rv" style="--d:1"><span class="en">Five things we’ll improve</span><span class="ar">5 حاجات هنطورها</span></h2>
 <div class="four">
 <div class="item rv" style="--d:2"><img src="img/hero-visual.jpg" alt="" width="1920" height="1280"><div><h3><span class="en">Hero</span><span class="ar">الهيرو</span></h3><p><span class="en">One banner that says who SOITmed is, instead of two sliders.</span><span class="ar">بانر واحد بيقول SOITmed مين، بدل سلايدرين.</span></p></div></div>
-<div class="item rv" style="--d:3"><img src="img/n75.jpg" alt="" width="480" height="480"><div><h3><span class="en">Categories</span><span class="ar">الأقسام</span></h3><p><span class="en">Picture cards with clear names and product counts.</span><span class="ar">كروت بصور وأسماء واضحة وعدد الأجهزة.</span></p></div></div>
+<div class="item rv" style="--d:3"><img src="img/n75.jpg" alt="" width="480" height="480"><div><h3><span class="en">Lines and categories</span><span class="ar">الـ Lines والأقسام</span></h3><p><span class="en">Line, category, type, with product counts.</span><span class="ar">Line، وقسم، ونوع، وعدد الأجهزة في كل واحد.</span></p></div></div>
 <div class="item rv" style="--d:4"><img src="img/n69.jpg" alt="" width="480" height="480"><div><h3><span class="en">Product images</span><span class="ar">صور المنتجات</span></h3><p><span class="en">One fixed size and background for all 92 products.</span><span class="ar">مقاس وخلفية ثابتين لكل الـ 92 منتج.</span></p></div></div>
 <div class="item rv" style="--d:5"><img src="img/n10166.jpg" alt="" width="480" height="480"><div><h3><span class="en">Usability</span><span class="ar">تجربة الاستخدام</span></h3><p><span class="en">Numbers, names, paging and a lighter mobile card.</span><span class="ar">الأرقام، والأسماء، والصفحات، وكارت أخف على الموبايل.</span></p></div></div>
 <div class="item rv" style="--d:6"><img src="img/logos-tile.jpg" alt="" width="480" height="360"><div><h3><span class="en">Logos</span><span class="ar">اللوجوهات</span></h3><p><span class="en">Brands and clients in calm grey grids.</span><span class="ar">الشركات والعملاء في جريد رمادي هادي.</span></p></div></div>
@@ -257,11 +289,11 @@ html[dir=rtl] .pc .n{text-align:right}
 <section class="slide" id="categories">
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">Categories</span><span class="ar">الأقسام</span></p>
-<h2 class="rv" style="--d:1"><span class="en">Categories that look like categories</span><span class="ar">أقسام شكلها أقسام فعلاً</span></h2>
+<h2 class="rv" style="--d:1"><span class="en">From mixed cards to clear product lines</span><span class="ar">من كروت متلخبطة لـ Lines واضحة</span></h2>
 <div class="cmp-wrap">
-<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/catalog-after.jpg" alt="Proposed category cards with device counts" width="2000" height="1250"><img class="before" src="img/categories-before.jpg" alt="Current categories slider on the home page" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed categories"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
+<div class="rv" style="--d:2"><div class="cmp" style="aspect-ratio:1440/900"><img src="img/lines-after.jpg" alt="Proposed products page with product lines, category cards and type filters" width="2000" height="1250"><img class="before" src="img/categories-before.jpg" alt="Current categories slider on the home page" width="2000" height="1250"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed categories"></div><p class="drag"><span class="en">Drag the handle to compare.</span><span class="ar">اسحب الخط عشان تقارن.</span></p></div>
 <ul class="notes">
-<li class="rv" style="--d:3"><b><span class="en">Only 4 of 8 categories</span><span class="ar">4 أقسام بس من 8</span></b><span class="en">Ultrasound, DEXA, Hematology and Monitors are missing.</span><span class="ar">الـ Ultrasound والـ DEXA والـ Hematology والـ Monitors مش موجودين.</span></li>
+<li class="rv" style="--d:3"><b><span class="en">Mixed levels</span><span class="ar">مستويات متلخبطة</span></b><span class="en">C-Arm and Mammography are parts of Radiology, yet sit next to Physiotherapy, a whole line.</span><span class="ar">الـ C-Arm والـ Mammography جزء من Radiology، بس متحطين جنب Physiotherapy اللي هو Line كامل.</span></li>
 <li class="rv" style="--d:4"><b><span class="en">Cards go nowhere</span><span class="ar">الكروت مبتفتحش حاجة</span></b><span class="en">Clicking a card does nothing.</span><span class="ar">لو دوست على الكارت مفيش حاجة بتحصل.</span></li>
 <li class="rv" style="--d:5"><b><span class="en">No device count</span><span class="ar">مفيش عدد أجهزة</span></b><span class="en">And the name is written twice: on the photo and under it.</span><span class="ar">والاسم مكتوب مرتين: على الصورة وتحتها.</span></li>
 <li class="rv" style="--d:6"><b><span class="en">One card at a time</span><span class="ar">كارت واحد في المرة</span></b><span class="en">The rest are faded and cut off.</span><span class="ar">الباقيين باهتين ومقطوعين.</span></li>
@@ -270,6 +302,25 @@ html[dir=rtl] .pc .n{text-align:right}
 </div>
 </section>
 
+<section class="slide" id="structure">
+<div class="in-wrap">
+<p class="eyebrow rv"><span class="en">Product structure</span><span class="ar">تقسيمة المنتجات</span> <span class="draft"><span class="en">Draft from the live site · to confirm with your list</span><span class="ar">مبدئي من بيانات الموقع · هيتأكد من لستتكم</span></span></p>
+<h2 class="rv" style="--d:1"><span class="en">Line, then category, then type</span><span class="ar">Line، وبعدين قسم، وبعدين نوع</span></h2>
+<div class="tw rv" style="--d:2" id="tree">
+<svg aria-hidden="true"><g id="g1"></g><g id="g2"></g></svg>
+<div class="tcol" id="c1"><p class="th"><span class="en">Lines</span><span class="ar">الـ Lines</span></p></div>
+<div class="tcol" id="c2"><p class="th"><span class="en">Categories</span><span class="ar">الأقسام</span></p></div>
+<div class="tcol" id="c3"><p class="th"><span class="en">Types</span><span class="ar">الأنواع</span></p></div>
+</div>
+<p class="np rv" style="--d:3"><b><span class="en">Not placed yet · 10</span><span class="ar">لسه ملهمش مكان · 10</span></b> &nbsp;<span class="en">Hematology 3, infusion pumps, ECG, surgical light and veterinary devices.</span><span class="ar">Hematology 3، وإنفيوجن بامب، ورسم قلب، ولمبة عمليات، وأجهزة بيطري.</span></p>
+<div class="plan">
+<div class="rv" style="--d:4"><h4><i>1</i><span class="en">Confirm the tree</span><span class="ar">نأكد التقسيمة</span></h4><p><span class="en">Match the lines and names to your product list.</span><span class="ar">نظبط الـ Lines والأسامي على لستة منتجاتكم.</span></p></div>
+<div class="rv" style="--d:5"><h4><i>2</i><span class="en">Place every device</span><span class="ar">نحط كل جهاز في مكانه</span></h4><p><span class="en">Each of the 92 gets one line, one category and one type.</span><span class="ar">كل جهاز من الـ 92 ياخد Line وقسم ونوع.</span></p></div>
+<div class="rv" style="--d:6"><h4><i>3</i><span class="en">Design the pages</span><span class="ar">نصمم الصفحات</span></h4><p><span class="en">Line cards, category cards with counts, and type filters.</span><span class="ar">كروت Lines، وكروت أقسام بالعدد، وفلاتر للأنواع.</span></p></div>
+<div class="rv" style="--d:7"><h4><i>4</i><span class="en">Set it in the dashboard</span><span class="ar">نثبتها في الـ dashboard</span></h4><p><span class="en">New products are added under a line, so they land in the right place.</span><span class="ar">أي منتج جديد يتضاف تحت Line، فيظهر في مكانه الصح.</span></p></div>
+</div>
+</div>
+</section>
 <section class="slide" id="cards">
 <div class="in-wrap">
 <p class="eyebrow rv"><span class="en">Product cards</span><span class="ar">كروت المنتجات</span></p>
@@ -314,7 +365,7 @@ html[dir=rtl] .pc .n{text-align:right}
 <div class="rv" style="--d:2"><div class="phone-cmp"><div class="cmp" style="aspect-ratio:390/844"><img src="img/mobile-after.jpg" alt="Proposed mobile product card" width="780" height="1688"><img class="before" src="img/mobile-before.jpg" alt="Current mobile product card" width="780" height="1688"><div class="handle"></div><span class="tagb"><span class="en">Before</span><span class="ar">قبل</span></span><span class="taga"><span class="en">After</span><span class="ar">بعد</span></span><input type="range" min="0" max="100" value="50" aria-label="Compare current and proposed mobile view"></div></div></div>
 <ul class="notes">
 <li class="rv" style="--d:3"><b><span class="en">Shorter card</span><span class="ar">كارت أقصر</span></b><span class="en">One button instead of three.</span><span class="ar">زرار واحد بدل تلاتة.</span></li>
-<li class="rv" style="--d:4"><b><span class="en">Swipeable categories</span><span class="ar">أقسام تتسحب</span></b><span class="en">Chips at the top to jump between categories.</span><span class="ar">أزرار فوق للتنقل بين الأقسام.</span></li>
+<li class="rv" style="--d:4"><b><span class="en">Swipeable filters</span><span class="ar">فلاتر تتسحب</span></b><span class="en">Chips at the top to jump between lines and types.</span><span class="ar">أزرار فوق للتنقل بين الـ Lines والأنواع.</span></li>
 <li class="rv" style="--d:5"><b><span class="en">More per scroll</span><span class="ar">منتجات أكتر بسكرول أقل</span></b><span class="en">Visitors see more devices with less effort.</span><span class="ar">الزائر يشوف أجهزة أكتر بمجهود أقل.</span></li>
 </ul>
 </div>
@@ -359,7 +410,7 @@ html[dir=rtl] .pc .n{text-align:right}
 <div class="sizes">
 <div class="sz" style="--d:1"><div class="box" style="aspect-ratio:12/5"><span>12:5</span></div><h3><span class="en">Hero, desktop</span><span class="ar">الهيرو، ديسكتوب</span></h3><p>1920 × 800</p></div>
 <div class="sz" style="--d:2"><div class="box" style="aspect-ratio:3/4"><span>3:4</span></div><h3><span class="en">Hero, mobile</span><span class="ar">الهيرو، موبايل</span></h3><p>750 × 1000</p></div>
-<div class="sz" style="--d:3"><div class="box" style="aspect-ratio:4/3"><span>4:3</span></div><h3><span class="en">Category</span><span class="ar">القسم</span></h3><p>800 × 600</p></div>
+<div class="sz" style="--d:3"><div class="box" style="aspect-ratio:4/3"><span>4:3</span></div><h3><span class="en">Line and category</span><span class="ar">الـ Line والقسم</span></h3><p>800 × 600</p></div>
 <div class="sz" style="--d:4"><div class="box" style="aspect-ratio:1"><span>1:1</span></div><h3><span class="en">Product</span><span class="ar">المنتج</span></h3><p>1200 × 1200</p></div>
 <div class="sz" style="--d:5"><div class="box" style="aspect-ratio:1"><span>1:1</span></div><h3><span class="en">Product details</span><span class="ar">تفاصيل المنتج</span></h3><p>1200 × 1200</p></div>
 <div class="sz" style="--d:6"><div class="box" style="aspect-ratio:2/1"><span>2:1</span></div><h3><span class="en">Brand logo</span><span class="ar">لوجو الشركة</span></h3><p>400 × 200</p></div>
@@ -384,9 +435,9 @@ html[dir=rtl] .pc .n{text-align:right}
 </div>
 <div class="sc rv" style="--d:3"><p class="k"><span class="en">Manufacturer logos · 24</span><span class="ar">لوجوهات الشركات · 24</span></p><p class="n"><span class="cu" data-to="48">48</span></p><p class="u"><span class="en">files: a light and a dark version each</span><span class="ar">ملف: نسخة لايت ونسخة دارك لكل لوجو</span></p><ul><li><span class="en">White backgrounds removed, so each logo fits its place.</span><span class="ar">نشيل الخلفية البيضا، عشان كل لوجو يتحط في مكانه.</span></li></ul></div>
 <div class="sc rv" style="--d:4"><p class="k"><span class="en">Client logos · 156</span><span class="ar">لوجوهات العملاء · 156</span></p><p class="n"><span class="cu" data-to="312">312</span></p><p class="u"><span class="en">files: a light and a dark version each</span><span class="ar">ملف: نسخة لايت ونسخة دارك لكل لوجو</span></p><ul><li><span class="en">Backgrounds removed; blurry scanned seals redrawn as vectors.</span><span class="ar">نشيل الخلفية، والأختام المتصورة اسكانر تتعاد vector.</span></li></ul></div>
-<div class="sc rv" style="--d:5"><p class="k"><span class="en">Category images</span><span class="ar">صور الأقسام</span></p><p class="n"><span class="cu" data-to="8">8</span></p><p class="u"><span class="en">images · 800 × 600</span><span class="ar">صور · 800 × 600</span></p><ul><li><span class="en">One clear device for each category card.</span><span class="ar">جهاز واضح لكل كارت قسم.</span></li></ul></div>
+<div class="sc rv" style="--d:5"><p class="k"><span class="en">Line and category images</span><span class="ar">صور الـ Lines والأقسام</span></p><p class="n"><span class="cu" data-to="9">9</span></p><p class="u"><span class="en">images · 800 × 600</span><span class="ar">صور · 800 × 600</span></p><ul><li><span class="en">4 lines and 5 Radiology categories, one clear device each.</span><span class="ar">4 Lines و5 أقسام في Radiology، جهاز واضح لكل واحد.</span></li></ul></div>
 <div class="sc rv" style="--d:6"><p class="k"><span class="en">Hero banner</span><span class="ar">بانر الهيرو</span></p><p class="n"><span class="cu" data-to="2">2</span></p><p class="u"><span class="en">images · desktop and mobile</span><span class="ar">صور · ديسكتوب وموبايل</span></p><ul><li><span class="en">1920 × 800 and 750 × 1000, no text inside.</span><span class="ar">1920 × 800 و750 × 1000، من غير كلام جوه الصورة.</span></li></ul></div>
-<div class="total rv" style="--d:7"><div><p class="k" style="color:#DCE6FA;font-size:14px;font-weight:600"><span class="en">In total</span><span class="ar">الإجمالي</span></p><p class="n"><span class="cu" data-to="738">738</span>–<span class="cu" data-to="1106">1,106</span> <span style="font-size:.5em;font-weight:600"><span class="en">files</span><span class="ar">ملف</span></span></p></div><p><span class="en">Each file is exported to the image guide: fixed size, safe area, background and file name.</span><span class="ar">كل ملف هيطلع حسب دليل الصور: مقاس ثابت، ومساحة آمنة، وخلفية، واسم ملف.</span></p></div>
+<div class="total rv" style="--d:7"><div><p class="k" style="color:#DCE6FA;font-size:14px;font-weight:600"><span class="en">In total</span><span class="ar">الإجمالي</span></p><p class="n"><span class="cu" data-to="739">739</span>–<span class="cu" data-to="1107">1,107</span> <span style="font-size:.5em;font-weight:600"><span class="en">files</span><span class="ar">ملف</span></span></p></div><p><span class="en">Each file is exported to the image guide: fixed size, safe area, background and file name.</span><span class="ar">كل ملف هيطلع حسب دليل الصور: مقاس ثابت، ومساحة آمنة، وخلفية، واسم ملف.</span></p></div>
 </div>
 </div>
 </section>
@@ -401,11 +452,11 @@ html[dir=rtl] .pc .n{text-align:right}
 </div>
 <div class="inc rv" style="--d:3"><p class="k"><span class="en">What the price includes</span><span class="ar">الرقم ده شامل</span></p>
 <ul>
-<li><span><span class="en"><b>UI/UX design</b> for the hero, categories, product cards, product page and logo sections, on desktop and mobile.</span><span class="ar"><b>تصميم UI/UX</b> للهيرو، والأقسام، وكروت المنتجات، وصفحة المنتج، وأجزاء اللوجوهات، ديسكتوب وموبايل.</span></span></li>
+<li><span><span class="en"><b>UI/UX design</b> for the hero, product lines and categories, product cards, product page and logo sections, on desktop and mobile.</span><span class="ar"><b>تصميم UI/UX</b> للهيرو، والـ Lines والأقسام، وكروت المنتجات، وصفحة المنتج، وأجزاء اللوجوهات، ديسكتوب وموبايل.</span></span></li>
 <li><span><span class="en"><b>368–736 product images</b> for 92 devices: main image, angles and details.</span><span class="ar"><b>من 368 إلى 736 صورة منتج</b> لـ 92 جهاز: صورة رئيسية، وزوايا، وتفاصيل.</span></span></li>
 <li><span><span class="en"><b>48 manufacturer logo files</b>, light and dark, backgrounds removed.</span><span class="ar"><b>48 ملف لوجو للشركات</b>، لايت ودارك، من غير خلفية.</span></span></li>
 <li><span><span class="en"><b>312 client logo files</b>, light and dark, scanned seals redrawn as vectors.</span><span class="ar"><b>312 ملف لوجو للعملاء</b>، لايت ودارك، والأختام الاسكانر تتعاد vector.</span></span></li>
-<li><span><span class="en"><b>8 category images</b> and <b>2 hero banners</b>.</span><span class="ar"><b>8 صور أقسام</b> و<b>2 بانر للهيرو</b>.</span></span></li>
+<li><span><span class="en"><b>9 line and category images</b> and <b>2 hero banners</b>.</span><span class="ar"><b>9 صور للـ Lines والأقسام</b> و<b>2 بانر للهيرو</b>.</span></span></li>
 <li><span><span class="en"><b>The image guide</b>, so the team uploads every new image the same way.</span><span class="ar"><b>دليل الصور</b>، عشان الفريق يرفع أي صورة جديدة بنفس الشكل.</span></span></li>
 </ul></div>
 <p class="subs rv" style="--d:4"><span class="pct" dir="ltr">~30%</span><span><span class="en"><b>About 30% of this price goes to subscriptions:</b> the AI and design tools that let us finish this amount of work faster, and for less, than doing every image by hand.</span><span class="ar"><b>حوالي 30% من الرقم ده رايح اشتراكات:</b> أدوات الـ AI والتصميم اللي بتخلينا نخلّص الكمية دي من الشغل أسرع، وبتكلفة أقل من إن كل صورة تتعمل بالإيد.</span></span></p>
@@ -433,7 +484,7 @@ html[dir=rtl] .pc .n{text-align:right}
 <p class="eyebrow rv"><span class="en">Next steps</span><span class="ar">الخطوة الجاية</span></p>
 <h2 class="rv" style="--d:1"><span class="en">From proposal to launch in three steps</span><span class="ar">من الاقتراح للتنفيذ في 3 خطوات</span></h2>
 <div class="steps">
-<div class="step rv" style="--d:2"><p class="n">1</p><h3><span class="en">Approve the direction</span><span class="ar">اعتماد الاتجاه</span></h3><p><span class="en">Agree on the hero, category cards and product cards.</span><span class="ar">نتفق على الهيرو وكروت الأقسام وكروت المنتجات.</span></p></div>
+<div class="step rv" style="--d:2"><p class="n">1</p><h3><span class="en">Approve the direction</span><span class="ar">اعتماد الاتجاه</span></h3><p><span class="en">Agree on the hero, the product lines and the product cards.</span><span class="ar">نتفق على الهيرو والـ Lines وكروت المنتجات.</span></p></div>
 <div class="step rv" style="--d:3"><p class="n">2</p><h3><span class="en">Prepare the images</span><span class="ar">تجهيز الصور</span></h3><p><span class="en">The designer creates every image following the image guide.</span><span class="ar">الديزاينر يعمل كل الصور حسب دليل الصور.</span></p></div>
 <div class="step rv" style="--d:4"><p class="n">3</p><h3><span class="en">Build it</span><span class="ar">التنفيذ</span></h3><p><span class="en">Apply the design and add fixed-size uploads to the dashboard.</span><span class="ar">نطبق التصميم ونظبط رفع الصور بمقاس ثابت من الداشبورد.</span></p></div>
 </div>
@@ -510,6 +561,76 @@ html[dir=rtl] .pc .n{text-align:right}
     setTimeout(() => requestAnimationFrame(step), 500);
   };
 
+
+  /* product tree */
+  const T = (en, ar) => `<span class="en">${en}</span><span class="ar">${ar || en}</span>`;
+  const TREE = [
+    { n: 'Radiology', c: 48, s: T('5 categories', '5 أقسام'), cats: [
+      { n: 'X-Ray', c: 20, s: T('Fixed, mobile, portable', 'ثابت ومتنقل ومحمول'), t: [['Fixed', 8], ['Mobile', 5], ['Portable', 7]] },
+      { n: 'DR panels', c: 6, s: T('Wired and wireless', 'سلك ووايرلس'), t: [['Wired', 1], ['Wireless', 1], [T('To confirm', 'يتأكد'), 4]] },
+      { n: 'Mammography', c: 10, s: T('Machines and panels', 'أجهزة وبانل'), t: [['Mammography X-Ray', 7], ['Mammography panel', 3]] },
+      { n: 'C-Arm', c: 9, s: T('Operating room', 'غرف العمليات'), t: [] },
+      { n: 'DEXA', c: 3, s: T('Bone density', 'كثافة العظام'), t: [] } ] },
+    { n: 'Ultrasound', c: 10, s: T('1 category', 'قسم واحد'), cats: [{ n: 'Ultrasound', c: 10, s: T('Scanners', 'أجهزة سونار'), t: [] }] },
+    { n: 'Physiotherapy', c: 24, s: T('1 category', 'قسم واحد'), cats: [{ n: 'Physiotherapy', c: 24, s: T('Rehab and pain therapy', 'علاج طبيعي وألم'), t: [] }] },
+    { n: 'Dermatology', soon: true, s: T('No products yet', 'لسه مفيش منتجات'), cats: [] }
+  ];
+  const tw = document.getElementById('tree'), cols = [1, 2, 3].map(k => document.getElementById('c' + k));
+  const gs = [document.getElementById('g1'), document.getElementById('g2')];
+  let selL = -1, selC = -1, treeTimer = 0;
+  const nodeHTML = (o, k, leaf) => `<${leaf ? 'div' : 'button type="button"'} class="nd pop${leaf ? ' leaf' : ''}" style="--k:${k}"><span class="r"><span class="nm">${o.n}</span>${o.soon ? `<span class="bdg g">${T('Soon', 'قريب')}</span>` : `<span class="bdg">${o.c}</span>`}</span>${o.s ? `<small>${o.s}</small>` : ''}</${leaf ? 'div' : 'button'}>`;
+  const emptyHTML = (en, ar) => `<div class="nd empty pop" style="--k:0">${T(en, ar)}</div>`;
+  const setCol = (i, html) => { cols[i].querySelectorAll('.nd').forEach(n => n.remove()); cols[i].insertAdjacentHTML('beforeend', html); return [...cols[i].querySelectorAll('.nd')]; };
+  const link = (gi, from, tos, anim) => {
+    const g = gs[gi]; g.innerHTML = '';
+    if (!from || !tos.length || getComputedStyle(tw.querySelector('svg')).display === 'none') return;
+    const rtl = document.documentElement.dir === 'rtl';
+    const y = el => el.offsetTop + el.offsetHeight / 2;
+    const x1 = rtl ? from.offsetLeft : from.offsetLeft + from.offsetWidth, y1 = y(from);
+    tos.forEach((to, k) => {
+      const x2 = rtl ? to.offsetLeft + to.offsetWidth : to.offsetLeft, y2 = y(to), xm = (x1 + x2) / 2;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M${x1} ${y1} C${xm} ${y1} ${xm} ${y2} ${x2} ${y2}`);
+      g.appendChild(path);
+      if (anim && !reduce) {
+        const L = path.getTotalLength();
+        path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+        path.getBoundingClientRect();
+        path.style.transition = `stroke-dashoffset .6s cubic-bezier(.4,0,.2,1) ${k * 70}ms`;
+        path.style.strokeDashoffset = 0;
+      }
+    });
+  };
+  const lineNodes = () => [...cols[0].querySelectorAll('.nd')];
+  const catNodes = () => [...cols[1].querySelectorAll('.nd:not(.empty)')];
+  const pickCat = (ci, anim = true) => {
+    selC = ci;
+    catNodes().forEach((n, k) => n.classList.toggle('sel', k === ci));
+    const cat = TREE[selL].cats[ci];
+    const leaves = cat.t.length ? setCol(2, cat.t.map((t, k) => nodeHTML({ n: t[0], c: t[1] }, k, true)).join('')) : setCol(2, emptyHTML('Types come from your list', 'الأنواع هتيجي من لستتكم'));
+    link(1, catNodes()[ci], leaves, anim);
+  };
+  const pickLine = (li, anim = true, thenCat = true) => {
+    selL = li; selC = -1; clearTimeout(treeTimer);
+    lineNodes().forEach((n, k) => n.classList.toggle('sel', k === li));
+    const line = TREE[li];
+    const nodes = line.cats.length ? setCol(1, line.cats.map((c, k) => nodeHTML(c, k)).join('')) : setCol(1, emptyHTML('No products on the site yet', 'لسه مفيش منتجات على الموقع'));
+    setCol(2, ''); gs[1].innerHTML = '';
+    nodes.forEach((n, k) => { if (!n.classList.contains('empty')) n.addEventListener('click', () => pickCat(k)); });
+    link(0, lineNodes()[li], nodes, anim);
+    if (line.cats.length && thenCat) treeTimer = setTimeout(() => pickCat(0, anim), anim && !reduce ? 750 : 0);
+  };
+  setCol(0, TREE.map((l, k) => nodeHTML(l, k)).join(''));
+  lineNodes().forEach((n, k) => n.addEventListener('click', () => pickLine(k)));
+  const redrawTree = () => {
+    if (selL < 0) return;
+    link(0, lineNodes()[selL], [...cols[1].querySelectorAll('.nd')], false);
+    if (selC >= 0) link(1, catNodes()[selC], [...cols[2].querySelectorAll('.nd')], false);
+  };
+  addEventListener('resize', redrawTree);
+  let treePlayed = false;
+  const treeIntro = () => { if (treePlayed) return; treePlayed = true; setTimeout(() => pickLine(0), reduce ? 0 : 700); };
+
   /* which slide is on screen */
   const countUp = sl => {
     if (sl.dataset.counted) return;
@@ -534,6 +655,7 @@ html[dir=rtl] .pc .n{text-align:right}
     dotBtns.forEach((b, k) => b.classList.toggle('on', k === i));
     const c = sl.querySelector('.cmp'); if (c) sweep(c);
     if (sl.id === 'scope' || sl.id === 'price') countUp(sl);
+    if (sl.id === 'structure') treeIntro();
     if (sl.id === 'problem' && !boardPlayed) { boardPlayed = true; setTimeout(() => setFixed(true), reduce ? 0 : 1800); }
   };
   const findCurrent = () => {
@@ -554,6 +676,7 @@ html[dir=rtl] .pc .n{text-align:right}
     root.dir = ar ? 'rtl' : 'ltr';
     try { localStorage.setItem('soit-lang', root.lang); } catch (e) {}
     slides[cur].scrollIntoView();
+    requestAnimationFrame(redrawTree);
   });
 
   if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
